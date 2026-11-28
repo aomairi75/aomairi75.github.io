@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- comment -%} A long read: a project write-up or guide. Table of contents from the page's h2s; code blocks get a Copy button (assets/guide/guide.js). {%- endcomment -%}
+{%- assign b = page -%}
+{%- assign lead = b.lead | default: b.what_it_does -%}
+{%- capture toc -%}
+{%- assign parts = content | split: '<h2 id="' -%}
+{%- for p in parts offset: 1 -%}
+{%- assign id = p | split: '"' | first -%}
+{%- assign text = p | split: '</h2>' | first | remove_first: id | remove_first: '">' | strip_html -%}
+<li><a href="#{{ id }}">{{ text }}</a></li>
+{%- endfor -%}
+{%- endcapture -%}
+<article class="guide" aria-labelledby="guide-h">
+  <div class="wrap">
+    <header class="guide__head">
+      <p class="t-label muted"><a class="link" href="{{ '/projects/' | relative_url }}">Projects</a></p>
+      <h1 id="guide-h">{% include notranslate.html text=b.title %}</h1>
+      <p class="t-lead guide__lead">{% include notranslate.html text=lead %}</p>
+      <div class="guide__meta">
+        <span class="mark mark--initial" aria-hidden="true">AO</span>
+        <p><span class="guide__author">Ahmed Al Omairi</span><br>
+        <span class="muted">Updated <time datetime="{{ b.updated | date: '%Y-%m-%d' }}">{{ b.updated | date: "%-d %B %Y" }}</time>{% if b.read_minutes %} · {{ b.read_minutes }} min read{% endif %}</span></p>
+      </div>
+      <p class="tag-row"><span class="pill">{{ b.type }}</span> <span class="pill pill--status">{{ b.status }}</span>{% for slug in b.topics %}{% assign t = site.data.topics | where: "slug", slug | first %} <a class="pill" href="{{ '/topics/#' | append: slug | relative_url }}">{{ t.name | default: slug }}</a>{% endfor %}</p>
+    </header>
+
+    <div class="guide__layout">
+      <aside class="guide__side">
+        <nav class="guide__toc" aria-label="On this page">
+          <p class="t-label muted">On this page</p>
+          <ol>{{ toc }}</ol>
+        </nav>
+      </aside>
+      <div class="guide__main">
+        <details class="guide__toc guide__toc--inline">
+          <summary>On this page</summary>
+          <ol>{{ toc }}</ol>
+        </details>
+        <div class="guide__body">{{ content }}</div>
+
+        <footer class="guide__foot">
+          <div class="guide__bio">
+            <span class="mark mark--initial" aria-hidden="true">AO</span>
+            <p><strong>Ahmed Al Omairi</strong> works in technical sales and pre-sales in Muscat, Oman. He builds tools like this with {% include notranslate.html text="Claude" %} and shares what he learns along the way. <a href="{{ '/about/' | relative_url }}">More about me</a>.</p>
+          </div>
+          <p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</article>
+<script type="module" src="{{ '/assets/guide/guide.js' | relative_url }}"></script>

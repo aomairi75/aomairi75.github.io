@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="{{ '/assets/icons/icon.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/diagrams/diagram.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- if page.layout == "guide" %}
+<link rel="stylesheet" href="{{ '/assets/guide/guide.css' | relative_url }}">
+{%- endif %}
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {%- if page.moment %}
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
