@@ -12,5 +12,15 @@ bundle exec jekyll build -q --unpublished -d _site-unpub || exit 1
 # Task 1
 expect _site/index.html "Ahmed"
 
+# Task 2
+H=_site/index.html
+expect $H 'data-type="service"'; expect $H 'name="site-kind" content="other"'
+expect $H 'class="skip-link"'; expect $H 'name="theme-color" content="#e6dbc7"'
+for p in builds writing topics tools about changelog; do expect $H "href=\"/$p/\""; done
+expect $H 'id="contact"'; expect $H 'href="/feed.xml"'; expect $H 'Email me'
+expect $H 'Built with <span translate="no">Claude</span>, hosted on GitHub Pages.'
+expect $H 'data-diagram'; expect $H 'data-enter'
+expect _site/assets/css/site.css '--p-bg: #e6dbc7'
+
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail

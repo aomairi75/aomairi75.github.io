@@ -190,7 +190,7 @@
 
 ## Decisions (defaults chosen; say if you want otherwise)
 
-1. **Placeholders:** the skill fails any dashed placeholder. Default: unwritten content is left out (the MarkItDown why/learned lines, the photo box, the Tools dummies) and comes back when you write it. This replaces the spec's dashed-outline rule.
+1. **Placeholders (user's answer, 28 Nov):** content not written yet reads "Coming soon", because it arrives in a later version. This covers the MarkItDown why and learned lines, the Tools entries and the photo. It replaces the spec's dashed-outline rule. The skill allows "Coming soon" for what the brief says is coming.
 2. **Photographs:** you have none, and the skill forbids stock photos passed off as you or your work. Default: no photographs. The pictures are the diagram, real tool icons (Claude, Python, GitHub, Mendix, Excel) and type. When you can, supply a portrait and 3 to 6 photos of your work with no client details, and I'll add them.
 3. **Printed email:** the skill says never print an address, but your spec asks for it. Default: print a.omairi75@gmail.com in the close and waive the check.
 4. **No moment on home:** `pinned-chapters` can't take 5 steps. Default: the steps stay still, and `word-highlight` runs on /about/.

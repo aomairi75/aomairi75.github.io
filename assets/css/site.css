@@ -1,0 +1,19 @@
+/* The dealt palette and type (start.mjs css --page service --palette cobalt-on-sand --type hanken). Keep as printed. */
+:root {
+  --p-bg: #e6dbc7; --p-surface: #ddd0b9; --p-ink: #062b8a; --p-muted: #3253a4;
+  --p-accent: #062b8a; --p-accent-ink: #e6dbc7; --p-action: #062b8a; --p-action-ink: #e6dbc7;
+  --p-inv-bg: #062b8a; --p-inv-surface: #153a90; --p-inv-ink: #e6dbc7; --p-inv-muted: #aab0bc;
+  --p-inv-accent: #e6dbc7; --p-inv-accent-ink: #062b8a; --p-inv-action: #e6dbc7; --p-inv-action-ink: #062b8a;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+}
+
+/* Page CSS: only what sits inside a visual. */
+.hero__media .dg { position: absolute; inset: 0; }
+/* The float card would cover the stacked diagram on a phone. */
+@media (max-width: 639px) { .hero .ly-float { display: none; } }
+/* The client's monogram has two letters, so its tile widens to fit them. */
+.mark.mark--initial, .footer .nav__logo .mark.mark--initial { width: auto; min-width: 1em; padding-inline: .2em; }
