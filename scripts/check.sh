@@ -67,13 +67,11 @@ expect _site/changelog/index.html 'New colours, a simpler home page, and Builds 
 expect _site/404.html 'location.pathname.replace("/builds/", "/projects/")'
 count $H 'Next project' 1
 
-# Toolkit guide: a long read with contents, full skill files and their downloads
+# Toolkit guide: a long read with contents and full skill texts to copy (no downloads)
 G=_site/projects/pre-sales-claude-toolkit/index.html
 expect $G 'class="guide"'; expect $G 'href="#rfp-deep-dive"'; expect $G 'href="#verification-gate"'; expect $G 'On this page'
-expect $G 'Show the full SKILL.md: proposal-verification-gate'; expect $G '/assets/guide/guide.css'
-for s in rfp-deep-dive rfp-deep-dive-visual partner-fit-review proposal-verification-gate presentation-speaker-guide; do
-  expect $G "/assets/downloads/toolkit/$s.zip"; [ -f "_site/assets/downloads/toolkit/$s.zip" ] || { echo "FAIL: $s.zip missing"; fail=1; }
-done
+expect $G 'Show the skill text to copy: proposal-verification-gate'; expect $G '/assets/guide/guide.css'
+reject $G '.zip'; [ ! -e _site/assets/downloads ] || { echo "FAIL: downloads folder still published"; fail=1; }
 for t in RQMNA NTG ICV NCA; do reject $G "$t"; done
 reject $H '/assets/guide/guide.css'
 expect _site/assets/guide/guide.css '.guide [data-placeholder] { outline: none; }'

@@ -88,7 +88,6 @@
 .skill-file[open] > summary::before { content: "−"; }
 .skill-file > :is(div.highlighter-rouge, pre, .code-box) { margin: 0 var(--s-3) var(--s-3); }
 .skill-file pre { max-height: 560px; }
-.guide__body .download { margin-top: var(--s-4); }
 
 /* FAQ: the site's .faq rows, opened by system.js */
 .guide__body .faq { display: grid; }

@@ -33,7 +33,7 @@ Claude is fast at reading and drafting. The problem is that in a tender, speed i
 
 My early attempts went badly. Without clear instructions, the drafts read well but mixed real requirements with plausible ones. So I stopped asking Claude to “write a proposal” and started building small, strict tools, one per stage of a bid. Each one has the same rule underneath it.
 
-This page is the full toolkit: every skill file, the project setup, and the prompts I use around them. It’s a working tool, not a finished product. I keep changing it as I find new failure points.
+This page is the full toolkit: every skill file, the project setup, and the prompts I use around them, all ready to copy and paste. It’s a working tool, not a finished product. I keep changing it as I find new failure points.
 
 ## The rule behind every tool {#the-rule}
 
@@ -88,14 +88,15 @@ You need:
 
 ### Install a skill
 
-Each skill is a folder with one `SKILL.md` file inside. The download links on this page give you that folder as a ZIP, ready to upload.
+Each skill is a folder with one file inside, called `SKILL.md`. Every skill on this page has its full text in a fold-out box with a Copy button. To install one:
 
-1. Download the ZIP for the skill you want (links under each skill below).
-2. In Claude, go to **Customize > Skills**.
-3. Click **+**, then **Create skill**, then **Upload a skill**.
-4. Choose the ZIP. The skill appears in your list and can be switched on or off.
+1. Open the skill’s box below and click **Copy**.
+2. On your computer, make a folder with the skill’s name, for example `rfp-deep-dive`. The name must match the `name:` line at the top of the text.
+3. Inside it, make a text file called `SKILL.md` and paste the text in. Save it.
+4. Compress the folder into a ZIP. On Windows: right-click the folder, then **Send to > Compressed (zipped) folder**. On a Mac: right-click, then **Compress**.
+5. In Claude, go to **Customize > Skills**. Click **+**, then **Create skill**, then **Upload a skill**, and choose the ZIP.
 
-If you edit a skill, keep the folder name the same as the `name:` line at the top of `SKILL.md`. Claude expects them to match.
+The skill appears in your list and can be switched on or off. To change a skill later, edit `SKILL.md`, zip the folder again and upload it.
 
 Once a skill is on, you can call it by name (for example `/rfp-deep-dive`) or just describe the job (“help me understand this RFP”). Claude picks the skill from its description.
 
@@ -290,7 +291,7 @@ The reply comes in a fixed order, so the most useful part is always at the top:
 <p class="callout"><strong>What went wrong first:</strong> my first version cited the wrong question numbers and a wrong spreadsheet row. It was counting rows instead of reading the labels printed in the sheet. Now it reads spreadsheets with code and cites the printed row label, never the row index.</p>
 
 <details class="skill-file" markdown="1">
-<summary markdown="span">Show the full SKILL.md: rfp-deep-dive (about 1,550 words)</summary>
+<summary markdown="span">Show the skill text to copy: rfp-deep-dive (about 1,550 words)</summary>
 
 ```markdown
 {% include toolkit/rfp-deep-dive/SKILL.md %}
@@ -298,7 +299,6 @@ The reply comes in a fixed order, so the most useful part is always at the top:
 
 </details>
 
-<p class="download"><a class="btn btn--secondary btn--sm" href="{{ '/assets/downloads/toolkit/rfp-deep-dive.zip' | relative_url }}" download>Download rfp-deep-dive.zip</a></p>
 
 ### The visual version {#rfp-deep-dive-visual}
 
@@ -312,7 +312,7 @@ Same analysis, plus section H: the solution’s workflows drawn as diagrams insi
 It replaces the standard version, so switch on one or the other, not both. The diagrams rely on Claude’s inline visuals in the chat. If they aren’t available, the skill skips section H and the text diagram still covers the architecture.
 
 <details class="skill-file" markdown="1">
-<summary markdown="span">Show the full SKILL.md: rfp-deep-dive-visual (about 1,830 words)</summary>
+<summary markdown="span">Show the skill text to copy: rfp-deep-dive-visual (about 1,830 words)</summary>
 
 ```markdown
 {% include toolkit/rfp-deep-dive-visual/SKILL.md %}
@@ -320,7 +320,6 @@ It replaces the standard version, so switch on one or the other, not both. The d
 
 </details>
 
-<p class="download"><a class="btn btn--secondary btn--sm" href="{{ '/assets/downloads/toolkit/rfp-deep-dive-visual.zip' | relative_url }}" download>Download rfp-deep-dive-visual.zip</a></p>
 
 ## Partner Fit Review {#partner-fit-review}
 
@@ -355,7 +354,7 @@ in this project.
 - **No spreadsheet unless you ask.** The output is an explanation you can read before a call.
 
 <details class="skill-file" markdown="1">
-<summary markdown="span">Show the full SKILL.md: partner-fit-review (about 900 words)</summary>
+<summary markdown="span">Show the skill text to copy: partner-fit-review (about 900 words)</summary>
 
 ```markdown
 {% include toolkit/partner-fit-review/SKILL.md %}
@@ -363,7 +362,6 @@ in this project.
 
 </details>
 
-<p class="download"><a class="btn btn--secondary btn--sm" href="{{ '/assets/downloads/toolkit/partner-fit-review.zip' | relative_url }}" download>Download partner-fit-review.zip</a></p>
 
 ## Proposal Verification Gate {#verification-gate}
 
@@ -396,7 +394,7 @@ Deliverable: [file name]
 <p class="callout"><strong>Tip:</strong> A FAIL is the gate doing its job. Fix the findings in the drafting chat, then run the gate again in another fresh chat.</p>
 
 <details class="skill-file" markdown="1">
-<summary markdown="span">Show the full SKILL.md: proposal-verification-gate (about 620 words)</summary>
+<summary markdown="span">Show the skill text to copy: proposal-verification-gate (about 620 words)</summary>
 
 ```markdown
 {% include toolkit/proposal-verification-gate/SKILL.md %}
@@ -404,7 +402,6 @@ Deliverable: [file name]
 
 </details>
 
-<p class="download"><a class="btn btn--secondary btn--sm" href="{{ '/assets/downloads/toolkit/proposal-verification-gate.zip' | relative_url }}" download>Download proposal-verification-gate.zip</a></p>
 
 ## Presentation Speaker Guide {#speaker-guide}
 
@@ -435,7 +432,7 @@ A document with:
 A clarification session isn’t a sales pitch. The client has read the proposal and is testing whether the team understands what it submitted. So every line in the guide traces to the proposal, the tender or the addenda, and nothing new is promised.
 
 <details class="skill-file" markdown="1">
-<summary markdown="span">Show the full SKILL.md: presentation-speaker-guide (about 1,320 words)</summary>
+<summary markdown="span">Show the skill text to copy: presentation-speaker-guide (about 1,320 words)</summary>
 
 ```markdown
 {% include toolkit/presentation-speaker-guide/SKILL.md %}
@@ -443,7 +440,6 @@ A clarification session isn’t a sales pitch. The client has read the proposal 
 
 </details>
 
-<p class="download"><a class="btn btn--secondary btn--sm" href="{{ '/assets/downloads/toolkit/presentation-speaker-guide.zip' | relative_url }}" download>Download presentation-speaker-guide.zip</a></p>
 
 ## Prompts I use around the skills {#prompts}
 
