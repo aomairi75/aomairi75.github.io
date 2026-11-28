@@ -4,3 +4,4 @@ _site-unpub/
 .sass-cache/
 .taste-skill/
 shots/
+.playwright-mcp/

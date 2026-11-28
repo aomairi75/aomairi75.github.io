@@ -1,15 +1,24 @@
-/* The dealt palette and type (start.mjs css --page service --palette cobalt-on-sand --type hanken). Keep as printed. */
+/* Palette B: the v0.2 colours. Cobalt and chalk for the bar, hero and footer, the yellow marker for their buttons, paper between. All text pairs pass WCAG AA. */
 :root {
-  --p-bg: #e6dbc7; --p-surface: #ddd0b9; --p-ink: #062b8a; --p-muted: #3253a4;
-  --p-accent: #062b8a; --p-accent-ink: #e6dbc7; --p-action: #062b8a; --p-action-ink: #e6dbc7;
-  --p-inv-bg: #062b8a; --p-inv-surface: #153a90; --p-inv-ink: #e6dbc7; --p-inv-muted: #aab0bc;
-  --p-inv-accent: #e6dbc7; --p-inv-accent-ink: #062b8a; --p-inv-action: #e6dbc7; --p-inv-action-ink: #062b8a;
+  --p-bg: #F3F5FA; --p-surface: #E6EAF4; --p-ink: #13235A; --p-muted: #56618A;
+  --p-accent: #1B3A8C; --p-accent-ink: #E8EFFF; --p-action: #1B3A8C; --p-action-ink: #E8EFFF;
+  --p-inv-bg: #1B3A8C; --p-inv-surface: #142C6E; --p-inv-ink: #E8EFFF; --p-inv-muted: #C3CFF0;
+  --p-inv-accent: #FFE04B; --p-inv-accent-ink: #13235A; --p-inv-action: #FFE04B; --p-inv-action-ink: #13235A;
+  --ground-bg: #D5DCEC; /* the icon panels */
   --font-display: "Hanken Grotesk", system-ui, sans-serif;
   --font-text: "Hanken Grotesk", system-ui, sans-serif;
   --display-weight: 400;
   --display-tracking: -0.03em;
   --display-tracking-xl: -0.038em;
 }
+/* The bar and the hero stand on cobalt, as in v0.2 (the kit's inverse ground tokens). */
+.nav, .hero {
+  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink); --card: var(--p-inv-surface);
+  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  background: var(--bg); color: var(--ink);
+}
+
 
 /* Page CSS: only what sits inside a visual. */
 .hero__media .dg { position: absolute; inset: 0; }
