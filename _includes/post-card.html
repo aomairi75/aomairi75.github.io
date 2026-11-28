@@ -1,6 +1,6 @@
 {%- assign p = include.post -%}
 <a class="card card--row span-4" href="{{ p.url | relative_url }}">
-  <p class="t-label muted">{{ p.date | date: "%-d %B %Y" }} · {{ p.kind }}</p>
+  <p class="t-label muted">{{ p.date | date: "%-d %B %Y" }}{% if p.kind %} · {{ p.kind }}{% endif %}</p>
   <h3>{% include notranslate.html text=p.title %}</h3>
   <p>{% include notranslate.html text=p.summary %}</p>
   {%- if p.topics %}

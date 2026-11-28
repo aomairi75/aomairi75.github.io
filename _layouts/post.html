@@ -4,7 +4,7 @@ layout: default
 <section class="section" aria-labelledby="post-h">
   <div class="wrap">
     <div class="section-head">
-      <p class="t-label muted"><a class="link" href="{{ '/writing/' | relative_url }}">Writing</a> · {{ page.date | date: "%-d %B %Y" }} · {{ page.kind }}</p>
+      <p class="t-label muted"><a class="link" href="{{ '/writing/' | relative_url }}">Writing</a> · {{ page.date | date: "%-d %B %Y" }}{% if page.kind %} · {{ page.kind }}{% endif %}</p>
       <h1 id="post-h">{% include notranslate.html text=page.title %}</h1>
       {%- if page.topics %}
       <p class="build__tags">{% for slug in page.topics %}{% assign t = site.data.topics | where: "slug", slug | first %}<a class="pill" href="{{ '/topics/#' | append: slug | relative_url }}">{{ t.name | default: slug }}</a> {% endfor %}</p>
