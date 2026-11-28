@@ -11,11 +11,6 @@
 <a class="card card--row span-4" href="{{ b.url | relative_url }}">
   <h{{ hl }} class="t-card">{% include notranslate.html text=title %}</h{{ hl }}>
   <p>{% include notranslate.html text=b.what_it_does %}</p>
-  <p class="tag-row"><span class="pill">{{ b.type }}</span> <span class="pill pill--status">{{ b.status }}</span></p>
-  <div class="panel project__icons" role="img" aria-label="The tools and files {{ b.title }} works with">
-    {%- for id in b.icons %}
-    <span class="ic-tile ic-tile--56"><img class="ic" data-icon="{{ id }}" src="{{ '/assets/icons/' | append: id | append: '.svg' | relative_url }}" alt=""></span>
-    {%- endfor %}
-  </div>
+  <p class="tag-row"><span class="pill">{{ b.type }}</span> <span class="pill pill--status">{{ b.status }}</span></p>
 </a>
 {%- endif %}

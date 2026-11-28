@@ -66,6 +66,8 @@ expect _site/changelog/index.html 'New colours, a simpler home page, and Builds 
 # old /builds/ links are sent to /projects/ by the 404 page; home shows Next project only while there are fewer than 3 featured
 expect _site/404.html 'location.pathname.replace("/builds/", "/projects/")'
 count $H 'Next project' 1
+# project cards carry no icon panel
+reject $H 'project__icons'; reject $B 'project__icons'
 
 # Toolkit guide: a long read with contents and full skill texts to copy (no downloads)
 G=_site/projects/pre-sales-claude-toolkit/index.html

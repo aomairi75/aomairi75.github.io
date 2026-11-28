@@ -6,7 +6,6 @@ status: Live
 order: 1
 featured: true
 topics: [claude-skills, pre-sales]
-icons: [claude, md, pdf]
 updated: 2026-11-28
 read_minutes: 20
 what_it_does: Five Claude skills and a standard project setup that help a bid team understand a tender, assess partners, draft, check and present.

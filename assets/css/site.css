@@ -24,7 +24,5 @@ a:not(.btn):not(.card):not(.nav__logo):hover { color: var(--accent); }
 /* The client's monogram has two letters, so its tile widens to fit them. */
 .mark.mark--initial, .footer .nav__logo .mark.mark--initial { width: auto; min-width: 1em; padding-inline: .2em; }
 /* Project cards: the tools each project uses, as real icons on the panel. */
-.project__icons { --p-h: 168px; display: flex; align-items: center; justify-content: center; gap: var(--s-4); }
 .tag-row { display: flex; gap: var(--s-2); margin-top: var(--s-4); }
 .home__more { margin-top: var(--s-7); }
-@media (max-width: 639px) { .project__icons { --p-h: 208px; } .project__icons .ic-tile--56 { --tile: 48px; } }
