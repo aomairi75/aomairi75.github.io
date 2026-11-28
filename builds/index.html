@@ -1,0 +1,17 @@
+---
+layout: default
+title: Builds
+description: Things Ahmed Al Omairi has built with AI. Each one is a real tool he uses, described without client or company details.
+---
+<section class="section" aria-labelledby="builds-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h1 id="builds-h">Builds</h1>
+      <p class="t-lead measure">Things I’ve built with AI. Each one is a real tool I use, described without client or company details.</p>
+    </div>
+    <div class="grid">
+      {%- assign builds = site.builds | sort: "order" %}
+      {%- for b in builds %}{% include build-card.html build=b %}{% endfor %}
+    </div>
+  </div>
+</section>

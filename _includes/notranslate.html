@@ -1,0 +1,2 @@
+{%- comment -%} Wraps brand names in translate="no" so browser translation leaves them alone. Usage: {% include notranslate.html text=x %} {%- endcomment -%}
+{{- include.text | replace: "After Effects", '<span translate="no">After Effects</span>' | replace: "Claude", '<span translate="no">Claude</span>' | replace: "MarkItDown", '<span translate="no">MarkItDown</span>' | replace: "Mendix", '<span translate="no">Mendix</span>' | replace: "TOGAF", '<span translate="no">TOGAF</span>' | replace: "Excel", '<span translate="no">Excel</span>' -}}

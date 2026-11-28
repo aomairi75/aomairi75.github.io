@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- assign b = page -%}
+<section class="section" aria-labelledby="build-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="t-label muted"><a class="link" href="{{ '/builds/' | relative_url }}">Builds</a></p>
+      <h1 id="build-h">{% include notranslate.html text=b.title %}</h1>
+      <p class="t-lead measure">{% include notranslate.html text=b.what_it_does %}</p>
+    </div>
+    <div class="grid">
+      <div class="span-6 stack-5">
+        <p><span class="pill">{{ b.type }}</span> <span class="pill">{{ b.status }}</span></p>
+        <div class="prose measure">{{ content }}</div>
+        {%- if b.link %}<p>{{ b.link }}</p>{% endif %}
+      </div>
+      <dl class="rows span-6 start-7">
+        <div><dt class="rows__name">Why I built it</dt><dd>{% if b.why %}{% include notranslate.html text=b.why %}{% else %}Coming soon.{% endif %}</dd></div>
+        <div><dt class="rows__name">What I learned</dt><dd>{% if b.learned %}{% include notranslate.html text=b.learned %}{% else %}Coming soon.{% endif %}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

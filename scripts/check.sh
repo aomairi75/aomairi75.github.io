@@ -22,5 +22,13 @@ expect $H 'Built with <span translate="no">Claude</span>, hosted on GitHub Pages
 expect $H 'data-diagram'; expect $H 'data-enter'
 expect _site/assets/css/site.css '--p-bg: #e6dbc7'
 
+# Task 3
+B=_site/builds/index.html
+expect $B 'Pre-Sales <span translate="no">Claude</span> Toolkit'; expect $B '<span translate="no">MarkItDown</span> web app'; expect $B 'This website'
+expect _site/builds/pre-sales-claude-toolkit/index.html 'RFP Deep Dive'
+expect _site/builds/markitdown-web-app/index.html 'Coming soon.'
+count _site/index.html 'class="card card--row' 3; expect _site/index.html 'id="builds"'; expect _site/index.html 'See all builds'
+reject _site/builds/markitdown-web-app/index.html '<p></p>'
+
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail

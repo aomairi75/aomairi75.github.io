@@ -30,3 +30,16 @@ layout: default
     </div>
   </div></div>
 </section>
+
+<section class="section" id="builds" aria-labelledby="builds-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="builds-h">Builds made with AI. <span class="muted">Each one is a real tool I use.</span></h2>
+    </div>
+    <div class="grid">
+      {%- assign featured = site.builds | where: "featured", true | sort: "order" %}
+      {%- for b in featured limit: 3 %}{% include build-card.html build=b %}{% endfor %}
+    </div>
+    <p class="home__more"><a class="link" href="{{ '/builds/' | relative_url }}">See all builds</a></p>
+  </div>
+</section>

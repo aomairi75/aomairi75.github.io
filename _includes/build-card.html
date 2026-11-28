@@ -1,0 +1,11 @@
+{%- assign b = include.build -%}
+<a class="card card--row span-4" href="{{ b.url | relative_url }}">
+  <h3>{% include notranslate.html text=b.title %}</h3>
+  <p>{% include notranslate.html text=b.what_it_does %}</p>
+  <p class="build__tags"><span class="pill">{{ b.type }}</span> <span class="pill">{{ b.status }}</span></p>
+  <div class="panel build__icons" data-visual>
+    {%- for id in b.icons %}
+    <span class="ic-tile ic-tile--56"><img class="ic" data-icon="{{ id }}" src="{{ '/assets/icons/' | append: id | append: '.svg' | relative_url }}" alt=""></span>
+    {%- endfor %}
+  </div>
+</a>
