@@ -1,0 +1,6 @@
+_site/
+_site-unpub/
+.jekyll-cache/
+.sass-cache/
+.taste-skill/
+shots/

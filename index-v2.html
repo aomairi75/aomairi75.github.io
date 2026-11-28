@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmed Al Omairi | Technical sales and pre-sales, Muscat</title>
+  <meta name="description" content="Ahmed Al Omairi, technical sales and pre-sales in Muscat, Oman. Learning in public and building tools with AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS: change these to restyle the whole site
+       Blueprint cobalt = solution architecture
+       Highlighter yellow = how I read an RFP
+       ========================================================= */
+    :root {
+      --cobalt: #1B3A8C;        /* blueprint background */
+      --cobalt-deep: #142C6E;   /* footer, cards on blue */
+      --line: rgba(206, 222, 255, 0.16);  /* blueprint grid */
+      --line-strong: rgba(206, 222, 255, 0.5);
+      --chalk: #E8EFFF;         /* text on blue */
+      --paper: #F3F5FA;         /* light sections */
+      --sheet: #FFFFFF;
+      --ink: #13235A;           /* text on paper */
+      --muted: #56618A;
+      --rule: #D5DAE8;
+      --marker: #FFE04B;        /* highlighter */
+      --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+      --body: "Public Sans", system-ui, sans-serif;
+      --nav-h: 4rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--nav-h) + 1rem); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    img, svg { max-width: 100%; }
+    a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; border-radius: 2px; }
+
+    .wrap { max-width: 74rem; margin: 0 auto; padding-inline: 1.5rem; }
+
+    /* Anything still dummy gets a dashed outline */
+    .placeholder { outline: 1.5px dashed currentColor; outline-offset: 4px; opacity: 0.7; }
+
+    /* Blueprint surface: used by hero, builds and footer */
+    .blueprint {
+      background-color: var(--cobalt);
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px),
+        linear-gradient(rgba(206,222,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(206,222,255,.07) 1px, transparent 1px);
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      color: var(--chalk);
+    }
+
+    /* ---------- Top menu ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--cobalt);
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--chalk);
+    }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; min-height: var(--nav-h); }
+    .monogram {
+      font-family: var(--display); font-weight: 900; font-size: 1.6rem; line-height: 1;
+      text-decoration: none; letter-spacing: .02em;
+      padding: .2rem .45rem; border: 2px solid var(--chalk);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { text-decoration: none; font-weight: 500; font-size: .95rem; }
+    .nav-links a:hover { box-shadow: inset 0 -.45em 0 rgba(255,224,75,.55); }
+    .menu-toggle { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 3.5rem 0 4.5rem; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+
+    .version {
+      display: inline-block; margin: 0 0 1.75rem;
+      padding: .15rem .55rem; background: var(--marker); color: var(--ink);
+      font-size: .85rem; font-weight: 600;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--display); font-weight: 900;
+      font-size: clamp(4.25rem, 10.5vw, 9.25rem);
+      line-height: .84; letter-spacing: -.005em;
+    }
+    .greet { display: block; margin-bottom: .6rem; font-family: var(--body); font-weight: 500; font-size: 1.15rem; letter-spacing: 0; color: var(--chalk); opacity: .8; }
+    .role { max-width: 34rem; margin: 1.75rem 0 2.25rem; font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .btn {
+      display: inline-block; padding: .75rem 1.3rem;
+      font-family: var(--body); font-weight: 600; font-size: 1rem; line-height: 1.2;
+      text-decoration: none; border: 2px solid var(--marker);
+    }
+    .btn-primary { background: var(--marker); color: var(--ink); }
+    .btn-primary:hover { background: #FFEB85; }
+    .btn-ghost { color: var(--chalk); border-color: var(--chalk); }
+    .btn-ghost:hover { background: var(--chalk); color: var(--cobalt); }
+
+    /* The hero drawing: an RFP turns into one proposal */
+    .drawing { width: 100%; height: auto; display: block; }
+    .drawing text { font-family: var(--body); }
+    .d-sheet { fill: var(--sheet); }
+    .d-text { fill: #C9D0E4; }
+    .d-hl { fill: var(--marker); }
+    .d-wire { fill: none; stroke: var(--chalk); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .d-node rect { fill: var(--cobalt-deep); stroke: var(--chalk); stroke-width: 1.5; }
+    .d-node text { fill: var(--chalk); font-size: 15px; font-weight: 600; }
+    .d-out rect { fill: var(--marker); }
+    .d-out text { fill: var(--ink); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .js .d-sheetg { animation: drop .6s cubic-bezier(.2,.8,.3,1) both; }
+      .js .d-hl { transform-box: fill-box; transform-origin: left center; animation: swipe .35s ease-out both; }
+      .js .hl1 { animation-delay: .7s; } .js .hl2 { animation-delay: 1.0s; } .js .hl3 { animation-delay: 1.3s; }
+      .js .d-wire { animation: draw .55s ease-out both; stroke-dashoffset: 0; }
+      .js .w1 { animation-delay: 1.6s; } .js .w2 { animation-delay: 1.75s; } .js .w3 { animation-delay: 1.9s; }
+      .js .d-node { animation: fade .35s ease-out both; }
+      .js .n1 { animation-delay: 1.9s; } .js .n2 { animation-delay: 2.05s; } .js .n3 { animation-delay: 2.2s; }
+      .js .w4 { animation: fade .45s ease-out 2.5s both; }
+      .js .d-out { transform-box: fill-box; transform-origin: center; animation: lock .5s cubic-bezier(.2,.9,.3,1.3) 2.9s both; }
+    }
+    @keyframes drop  { from { opacity: 0; transform: translateY(-24px) rotate(-8deg); } }
+    @keyframes swipe { from { transform: scaleX(0); } }
+    @keyframes draw  { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes fade  { from { opacity: 0; } }
+    @keyframes lock  { from { opacity: 0; transform: scale(1.25); } }
+
+    /* ---------- Paper sections ---------- */
+    .section { padding: 5rem 0; }
+    .section + .section { border-top: 1px solid var(--rule); }
+    h2 {
+      margin: 0 0 2rem;
+      font-family: var(--display); font-weight: 800;
+      font-size: clamp(2.6rem, 5vw, 4rem); line-height: .95;
+    }
+    h3 { margin: 0 0 .35rem; font-size: 1.15rem; line-height: 1.35; font-weight: 700; }
+    .lead { max-width: 40rem; margin: -1rem 0 2.5rem; color: var(--muted); }
+
+    /* About */
+    .about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .prose { max-width: 40rem; }
+    .prose p { margin: 0 0 1.15rem; }
+    .prose p:first-child { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.1; }
+    .facts { position: sticky; top: calc(var(--nav-h) + 1.5rem); background: var(--sheet); padding: 1.5rem; border: 1px solid var(--rule); box-shadow: 6px 6px 0 var(--cobalt); }
+    .photo { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 1.5rem; color: var(--muted); background: repeating-linear-gradient(135deg, #E6EAF4 0 1px, transparent 1px 10px); font-size: .9rem; }
+    .facts dl { margin: 0; display: grid; gap: 1rem; }
+    .facts dt { font-size: .85rem; color: var(--muted); }
+    .facts dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
+
+    /* How a bid comes together: a real sequence, so it is numbered */
+    .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { position: relative; padding-top: 3.25rem; counter-increment: step; }
+    .steps li::before {
+      content: counter(step); position: absolute; top: 0; left: 0; z-index: 1;
+      display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+      background: var(--cobalt); color: var(--chalk);
+      font-family: var(--display); font-weight: 800; font-size: 1.3rem;
+    }
+    .steps li::after { content: ""; position: absolute; top: 1.2rem; left: 2.4rem; right: -1.25rem; border-top: 2px dashed var(--cobalt); }
+    .steps li:last-child::after { display: none; }
+    .steps p { margin: 0; font-size: .97rem; color: var(--muted); }
+
+    /* ---------- Builds (on blueprint) ---------- */
+    .builds .lead { color: var(--chalk); opacity: .85; }
+    .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; }
+    .build {
+      display: flex; flex-direction: column;
+      background: var(--sheet); color: var(--ink);
+      padding: 1.6rem; box-shadow: 8px 8px 0 var(--cobalt-deep);
+    }
+    .build.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 2.5rem; }
+    .build h3 { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; margin: .9rem 0 .75rem; }
+    .build.featured h3 { font-size: clamp(2.4rem, 4vw, 3.25rem); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .tag { padding: .1rem .5rem; font-size: .8rem; font-weight: 600; border: 1.5px solid var(--ink); }
+    .tag.live { background: var(--marker); border-color: var(--marker); }
+    .build dl { margin: 0; }
+    .build dt { margin-top: 1rem; font-size: .85rem; font-weight: 700; color: var(--cobalt); }
+    .build dd { margin: .15rem 0 0; font-size: .98rem; }
+    .build .link { margin-top: auto; padding-top: 1.25rem; font-size: .9rem; color: var(--muted); }
+
+    /* Experience timeline */
+    .timeline { max-width: 44rem; margin: 0; padding: 0; list-style: none; }
+    .timeline li { position: relative; padding: 0 0 2.5rem 2rem; border-left: 2px solid var(--rule); margin-left: 7px; }
+    .timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .timeline li::before { content: ""; position: absolute; left: -9px; top: .3rem; width: 16px; height: 16px; background: var(--marker); border: 2px solid var(--ink); }
+    .meta { margin: 0 0 .6rem; color: var(--muted); font-size: .95rem; }
+    .timeline ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+    .timeline li li { padding: 0; border: 0; margin: 0 0 .3rem; }
+    .timeline li li::before { display: none; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+    .two-col h2 { font-size: clamp(2.2rem, 4vw, 3rem); }
+    .plain { margin: .25rem 0 0; padding-left: 1.1rem; }
+
+    /* Writing */
+    .posts { display: grid; gap: .9rem; max-width: 46rem; margin: 0; padding: 0; list-style: none; }
+    .post { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1.5rem; padding: 1rem 1.2rem; background: var(--sheet); color: var(--muted); }
+    .post h3 { margin: 0; }
+    .post p { margin: 0; }
+    .post p:last-child { grid-column: 1 / -1; }
+
+    /* ---------- Contact + footer ---------- */
+    .contact { padding-top: 5rem; padding-bottom: 3rem; }
+    .contact h2 { font-size: clamp(3rem, 8vw, 6.5rem); margin-bottom: 1rem; }
+    .mail { display: inline-block; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4.5vw, 3rem); text-decoration: none; box-shadow: inset 0 -.35em 0 rgba(255,224,75,.6); }
+    .mail:hover { box-shadow: inset 0 -1em 0 var(--marker); color: var(--ink); }
+    .changelog { margin-top: 4.5rem; padding-top: 2rem; border-top: 1px solid var(--line-strong); }
+    .changelog h2 { font-size: 2rem; margin-bottom: 1.25rem; }
+    .log { margin: 0; padding: 0; list-style: none; max-width: 46rem; }
+    .log li { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+    .log strong { font-weight: 600; }
+    .log .next { opacity: .7; }
+    .colophon { margin: 2rem 0 0; font-size: .9rem; opacity: .8; }
+
+    /* ---------- Medium screens ---------- */
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .drawing { max-width: 36rem; }
+      .about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .facts { position: static; max-width: 26rem; }
+      .steps { grid-template-columns: 1fr; gap: 0; }
+      .steps li { padding: 0 0 1.75rem 3.5rem; min-height: 3rem; }
+      .steps li::after { top: 2.4rem; bottom: 0; left: 1.2rem; right: auto; border-top: 0; border-left: 2px dashed var(--cobalt); }
+      .build.featured { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- Phones ---------- */
+    @media (max-width: 700px) {
+      .wrap { padding-inline: 1.15rem; }
+      .js .menu-toggle {
+        display: inline-block; padding: .4rem .85rem; background: transparent; color: var(--chalk);
+        border: 2px solid var(--chalk); font: 600 .95rem var(--body); cursor: pointer;
+      }
+      .js .nav-links { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding-bottom: .75rem; }
+      .js .nav-links.open { display: flex; }
+      .js .nav-links a { display: block; padding: .7rem 0; border-top: 1px solid var(--line-strong); }
+      .hero { padding: 2.25rem 0 3rem; }
+      .section { padding: 3.5rem 0; }
+      .two-col { grid-template-columns: 1fr; gap: 3rem; }
+      .post { grid-template-columns: 1fr; }
+      .log li { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="monogram" href="#top" aria-label="Ahmed Al Omairi, back to top">AO</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <ul class="nav-links" id="site-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">How I work</a></li>
+        <li><a href="#builds">Builds</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero blueprint" aria-label="Introduction">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="version">Version 0.2. Unfinished on purpose, updated as I go.</p>
+          <h1><span class="greet">Hi, I'm</span>Ahmed<br>Al Omairi</h1>
+          <p class="role">I turn what a client asks for, and what a group of technology partners can deliver, into one clear proposal. Technical sales and pre-sales in Muscat, Oman. Learning in public, building with AI.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#builds">See what I've built</a>
+            <a class="btn btn-ghost" href="mailto:a.omairi75@gmail.com">Email me</a>
+          </div>
+        </div>
+
+        <!-- Drawing: a request for proposal is read, marked up, and turned into one proposal -->
+        <svg class="drawing" viewBox="0 0 560 470" role="img" aria-labelledby="drawing-title">
+          <title id="drawing-title">A request for proposal is highlighted, split into what the client asks, who delivers and what it costs, then joined into one proposal.</title>
+          <g class="d-sheetg">
+            <g transform="rotate(-4 150 235)">
+              <rect class="d-sheet" x="20" y="40" width="260" height="380"/>
+              <text x="44" y="78" font-size="13" font-weight="700" fill="#13235A">Request for proposal</text>
+              <rect class="d-hl hl1" x="40" y="104" width="200" height="16"/>
+              <rect class="d-hl hl2" x="40" y="208" width="170" height="16"/>
+              <rect class="d-hl hl3" x="40" y="312" width="190" height="16"/>
+              <rect class="d-text" x="44" y="108" width="190" height="8"/>
+              <rect class="d-text" x="44" y="134" width="210" height="8"/>
+              <rect class="d-text" x="44" y="160" width="150" height="8"/>
+              <rect class="d-text" x="44" y="186" width="200" height="8"/>
+              <rect class="d-text" x="44" y="212" width="160" height="8"/>
+              <rect class="d-text" x="44" y="238" width="210" height="8"/>
+              <rect class="d-text" x="44" y="264" width="120" height="8"/>
+              <rect class="d-text" x="44" y="290" width="195" height="8"/>
+              <rect class="d-text" x="44" y="316" width="180" height="8"/>
+              <rect class="d-text" x="44" y="342" width="205" height="8"/>
+              <rect class="d-text" x="44" y="368" width="140" height="8"/>
+            </g>
+          </g>
+          <path class="d-wire w1" d="M262 96 C 300 96, 310 80, 345 80"/>
+          <path class="d-wire w2" d="M240 198 C 290 198, 300 170, 345 170"/>
+          <path class="d-wire w3" d="M260 298 C 300 298, 310 260, 345 260"/>
+          <g class="d-node n1"><rect x="345" y="58" width="165" height="44"/><text x="362" y="86">What they ask</text></g>
+          <g class="d-node n2"><rect x="345" y="148" width="165" height="44"/><text x="362" y="176">Who delivers</text></g>
+          <g class="d-node n3"><rect x="345" y="238" width="165" height="44"/><text x="362" y="266">What it costs</text></g>
+          <path class="d-wire w4" d="M510 80 H 535 V 372 H 510 M510 170 H 535 M510 260 H 535" style="stroke-dasharray:none"/>
+          <g class="d-out">
+            <rect x="330" y="336" width="180" height="72"/>
+            <text x="348" y="368" font-size="22" font-weight="700">One proposal</text>
+            <text x="348" y="392" font-size="13">30+ so far, and counting</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2>About</h2>
+        <div class="about">
+          <div class="prose">
+            <p>Hi, I'm Ahmed.</p>
+            <p>I work in technical sales and pre-sales in Muscat, Oman. In practice, I sit between what a client asks for and what a group of technology partners can deliver. I read the RFP, work out what the client really needs, line up the partners (eight on one bid), and turn it all into technical and commercial proposals. That's 30+ proposals over three years, most of them for government.</p>
+            <p>I studied Management Information Systems at Sultan Qaboos University because I couldn't choose between business and technology, so I chose both. At university I freelanced as a motion designer. It taught me a rule I still follow: if your files are a mess, your work will be too.</p>
+            <p>I call myself a jack of all trades. In one week I might model software pricing in Excel, sketch a solution architecture, design a presentation and argue with Claude about all three. I like numbers more than people expect, and new technology even more.</p>
+            <p>Where I'm heading is solution architecture. I want to understand how platforms fit together, layer by layer, so I can connect what a client describes with what an engineering team builds. TOGAF is next on my list.</p>
+            <p>This site is part of that. I'm building it with Claude to learn how things actually work: commits, deployment, frameworks, databases. It's unfinished on purpose. I'm learning in public.</p>
+            <p>Outside work, I'm drawn to stories with something underneath them: Interstellar, Camus, anime I've followed since I was 13, fantasy games. What keeps me watching is the philosophy and psychology, why people choose what they choose. That turns out to be useful at work too. Why a client wants something matters as much as what they ask for.</p>
+          </div>
+          <aside class="facts" aria-label="Quick facts">
+            <div class="photo placeholder" role="img" aria-label="Photo placeholder">Photo coming</div>
+            <dl>
+              <div><dt>Based in</dt><dd>Muscat, Oman</dd></div>
+              <div><dt>Proposals</dt><dd>30+, most for government</dd></div>
+              <div><dt>Biggest bid</dt><dd>Eight partners</dd></div>
+              <div><dt>Next on my list</dt><dd>TOGAF</dd></div>
+              <div><dt>Languages</dt><dd>Arabic and English</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How I work ===== -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <h2>How a bid comes together</h2>
+        <p class="lead">Every tender is different, but most of mine follow these five steps.</p>
+        <ol class="steps">
+          <li><h3>Read the tender</h3><p>Deadline, title and scope first. They tell me how much time and effort the bid needs.</p></li>
+          <li><h3>Find the real need</h3><p>Read the RFP for what the client intends, not only what it lists. Send clarification questions where it's unclear.</p></li>
+          <li><h3>Line up the partners</h3><p>Infrastructure, security, technology, implementation and specialist products, all agreeing on one approach.</p></li>
+          <li><h3>Price it</h3><p>Build the commercial model in Excel before any proposal text is written.</p></li>
+          <li><h3>Write and present</h3><p>Technical proposal, commercial proposal and the presentation, all telling the same story.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Builds ===== -->
+    <section class="section builds blueprint" id="builds">
+      <div class="wrap">
+        <h2>Builds</h2>
+        <p class="lead">Things I've built with AI. Each one is a real tool I use, described without client or company details.</p>
+
+        <div class="build-grid">
+
+          <!-- COPY THIS BLOCK TO ADD A NEW BUILD (remove "featured" for a normal-size card) -->
+          <article class="build featured">
+            <div>
+              <ul class="tags"><li class="tag">Claude skill</li><li class="tag live">Live</li></ul>
+              <h3>Pre-Sales Claude Toolkit</h3>
+              <p>Five Claude skills and a standard project setup that help a bid team understand a tender, assess partners, draft, check and present, with every fact traced back to the source documents.</p>
+            </div>
+            <dl>
+              <dt>What's inside</dt>
+              <dd>RFP Deep Dive (plus a visual version), Partner Fit Review, Presentation Speaker Guide, Proposal Verification Gate, and a standard tender-project setup.</dd>
+              <dt>Why I built it</dt>
+              <dd>In a tender, one wrong fact can disqualify a bid. I wanted Claude to speed up the reading and drafting without inventing anything.</dd>
+              <dt>What I learned</dt>
+              <dd>A skill can't check its own work. An independent check in a fresh chat catches what the drafting chat misses. And always test on a real document: my first version cited the wrong question numbers.</dd>
+            </dl>
+          </article>
+          <!-- END OF BLOCK -->
+
+          <article class="build">
+            <ul class="tags"><li class="tag">App</li><li class="tag live">Live</li></ul>
+            <h3>MarkItDown web app</h3>
+            <dl>
+              <dt>What it does</dt>
+              <dd>A small Flask web app that converts files into Markdown, so documents are easier to work with in AI tools.</dd>
+              <dt>Why I built it</dt>
+              <dd class="placeholder">One or two lines on why you built it.</dd>
+              <dt>What I learned</dt>
+              <dd class="placeholder">One or two lines on what you learned.</dd>
+            </dl>
+            <p class="link">Not public yet. A live demo is planned.</p>
+          </article>
+
+          <article class="build">
+            <ul class="tags"><li class="tag">Experiment</li><li class="tag">In progress</li></ul>
+            <h3>This website</h3>
+            <dl>
+              <dt>What it does</dt>
+              <dd>Collects my work, my builds and, later, my writing in one place.</dd>
+              <dt>Why I built it</dt>
+              <dd>To learn by doing: commits, deployment, frameworks and databases, the things I talk about in proposals.</dd>
+              <dt>What I learned</dt>
+              <dd>Ship early, improve in small steps. A rough version online teaches more than a perfect one on my laptop.</dd>
+            </dl>
+            <p class="link"><a href="https://github.com/aomairi75/aomairi75.github.io">Code on GitHub</a></p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <ol class="timeline">
+          <li>
+            <h3>Technical Sales Focal Point</h3>
+            <p class="meta">Technology solutions provider, Muscat. 2024 to now.</p>
+            <ul>
+              <li>Pre-sales and bid management, mostly for government entities.</li>
+              <li>30+ technical and commercial proposals, with up to eight partners on one bid.</li>
+              <li>Solution architecture drafts, project plans and commercial pricing models.</li>
+              <li>Presentations for clients and bid teams.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Freelance motion designer</h3>
+            <p class="meta">2020 to 2023.</p>
+            <p>Motion graphics in After Effects for small businesses and individuals, alongside my studies.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Education + Writing ===== -->
+    <section class="section" id="education">
+      <div class="wrap two-col">
+        <div>
+          <h2>Education</h2>
+          <h3>BSc Management Information Systems</h3>
+          <p class="meta">Sultan Qaboos University. 2017 to 2023.</p>
+          <p>Student representative and Vice President of the Information Systems Group, 2021 to 2022.</p>
+        </div>
+        <div>
+          <h2>Certifications</h2>
+          <ul class="plain"><li>Mendix Rapid Developer</li></ul>
+          <p class="meta" style="margin-top:1rem">Next on my list: TOGAF.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="wrap">
+        <h2>Writing</h2>
+        <p class="lead">Notes and articles on technology and AI. Coming soon.</p>
+        <ul class="posts">
+          <li class="post placeholder"><h3>Post title</h3><p>Date</p><p>One-line summary of the post.</p></li>
+          <li class="post placeholder"><h3>Post title</h3><p>Date</p><p>One-line summary of the post.</p></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Contact + footer ===== -->
+  <footer class="blueprint" id="contact">
+    <div class="wrap contact">
+      <h2>Say hello</h2>
+      <p>Questions, ideas or a project to talk about. Email is the best way to reach me.</p>
+      <a class="mail" href="mailto:a.omairi75@gmail.com">a.omairi75@gmail.com</a>
+
+      <section class="changelog" aria-labelledby="log-title">
+        <h2 id="log-title">Changelog</h2>
+        <ol class="log">
+          <li><strong>28 November 2026</strong><span>Version 0.2: new design, About rewritten, Builds section added.</span></li>
+          <li><strong>27 November 2026</strong><span>First version published: one page, in English.</span></li>
+          <li class="next"><strong>Next</strong><span>A real photo, the MarkItDown write-up and the first part of my Claude skills guide.</span></li>
+          <li class="next"><strong>Later</strong><span>An Arabic version of the site.</span></li>
+        </ol>
+      </section>
+      <p class="colophon">Ahmed Al Omairi, Muscat. Built with Claude, hosted on <a href="https://github.com/aomairi75/aomairi75.github.io">GitHub Pages</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu: open and close, close on link tap or Escape.
+    (function () {
+      var button = document.querySelector(".menu-toggle");
+      var menu = document.getElementById("site-menu");
+      function setOpen(open) {
+        button.setAttribute("aria-expanded", String(open));
+        menu.classList.toggle("open", open);
+      }
+      button.addEventListener("click", function () { setOpen(button.getAttribute("aria-expanded") !== "true"); });
+      menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") { setOpen(false); button.focus(); }
+      });
+    })();
+  </script>
+</body>
+</html>
