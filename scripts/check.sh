@@ -76,6 +76,7 @@ for s in rfp-deep-dive rfp-deep-dive-visual partner-fit-review proposal-verifica
 done
 for t in RQMNA NTG ICV NCA; do reject $G "$t"; done
 reject $H '/assets/guide/guide.css'
+expect _site/assets/guide/guide.css '.guide [data-placeholder] { outline: none; }'
 
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail

@@ -105,3 +105,6 @@
   .guide__body pre { font-size: 13px; padding: var(--s-4); padding-top: calc(var(--s-4) + 24px); }
   .guide-summary { padding: var(--s-5); }
 }
+
+/* Square brackets in the guide are real tags ([TO CONFIRM]), not leftover placeholders: hide the kit's red guard outline here. */
+.guide [data-placeholder] { outline: none; }
