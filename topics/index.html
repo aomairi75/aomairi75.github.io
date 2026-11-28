@@ -1,25 +1,25 @@
 ---
 layout: default
 title: Topics
-description: Ahmed Al Omairi's posts and builds, grouped by topic.
+description: Ahmed Al Omairi’s posts and projects, grouped by topic.
 ---
 <section class="section" aria-labelledby="topics-h">
   <div class="wrap">
     <div class="section-head">
       <h1 id="topics-h">Topics</h1>
-      <p class="t-lead measure">Posts and builds, grouped by what they are about.</p>
+      <p class="t-lead measure">Posts and projects, grouped by what they are about.</p>
     </div>
     <ul class="rows">
-      {%- assign builds = site.builds | sort: "order" %}
+      {%- assign projects = site.projects | sort: "order" %}
       {%- for t in site.data.topics %}
       {%- assign posts = site.posts | where_exp: "p", "p.topics contains t.slug" %}
-      {%- assign tb = builds | where_exp: "b", "b.topics contains t.slug" %}
+      {%- assign tp = projects | where_exp: "b", "b.topics contains t.slug" %}
       <li id="{{ t.slug }}">
         <span class="rows__name">{{ t.name }}</span>
         <p>
-          {%- if posts.size == 0 and tb.size == 0 %}Coming soon.{% endif %}
+          {%- if posts.size == 0 and tp.size == 0 %}Coming soon.{% endif %}
           {%- for p in posts %}<a class="link" href="{{ p.url | relative_url }}">{% include notranslate.html text=p.title %}</a> {% endfor %}
-          {%- for b in tb %}<a class="link" href="{{ b.url | relative_url }}">{% include notranslate.html text=b.title %}</a> {% endfor %}
+          {%- for b in tp %}{% if b.status == "Coming soon" %}{% include notranslate.html text=b.title %} (coming soon) {% else %}<a class="link" href="{{ b.url | relative_url }}">{% include notranslate.html text=b.title %}</a> {% endif %}{% endfor %}
         </p>
         <span class="rows__value">{{ posts.size }} {% if posts.size == 1 %}post{% else %}posts{% endif %}</span>
       </li>

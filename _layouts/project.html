@@ -2,16 +2,21 @@
 layout: default
 ---
 {%- assign b = page -%}
-<section class="section" aria-labelledby="build-h">
+<section class="section" aria-labelledby="project-h">
   <div class="wrap">
     <div class="section-head">
-      <p class="t-label muted"><a class="link" href="{{ '/builds/' | relative_url }}">Builds</a></p>
-      <h1 id="build-h">{% include notranslate.html text=b.title %}</h1>
+      <p class="t-label muted"><a class="link" href="{{ '/projects/' | relative_url }}">Projects</a></p>
+      <h1 id="project-h">{% include notranslate.html text=b.title %}</h1>
+      {%- if b.status == "Coming soon" %}
+      <p class="t-lead measure">Coming soon.</p>
+      {%- else %}
       <p class="t-lead measure">{% include notranslate.html text=b.what_it_does %}</p>
+      {%- endif %}
     </div>
+    {%- unless b.status == "Coming soon" %}
     <div class="grid">
       <div class="span-6 stack-5">
-        <p><span class="pill">{{ b.type }}</span> <span class="pill">{{ b.status }}</span></p>
+        <p><span class="pill">{{ b.type }}</span> <span class="pill pill--status">{{ b.status }}</span></p>
         <div class="prose measure">{{ content }}</div>
         {%- if b.link %}<p>{{ b.link }}</p>{% endif %}
       </div>
@@ -20,5 +25,6 @@ layout: default
         <div><dt class="rows__name">What I learned</dt><dd>{% if b.learned %}{% include notranslate.html text=b.learned %}{% else %}Coming soon.{% endif %}</dd></div>
       </dl>
     </div>
+    {%- endunless %}
   </div>
 </section>

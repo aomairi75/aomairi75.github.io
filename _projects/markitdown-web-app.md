@@ -1,7 +1,7 @@
 ---
 title: MarkItDown web app
 type: App
-status: Live
+status: Coming soon
 order: 2
 featured: true
 topics: [ai-tools]

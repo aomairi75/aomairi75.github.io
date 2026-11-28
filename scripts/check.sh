@@ -15,20 +15,20 @@ expect _site/index.html "Ahmed"
 # Task 2
 H=_site/index.html
 expect $H 'data-type="service"'; expect $H 'name="site-kind" content="other"'
-expect $H 'class="skip-link"'; expect $H 'name="theme-color" content="#1B3A8C"'
-for p in builds writing topics tools about changelog; do expect $H "href=\"/$p/\""; done
+expect $H 'class="skip-link"'; expect $H 'name="theme-color" content="#FFFFFF"'
+for p in projects writing topics tools about changelog; do expect $H "href=\"/$p/\""; done
 expect $H 'id="contact"'; expect $H 'href="/feed.xml"'; expect $H 'Email me'
 expect $H 'Built with <span translate="no">Claude</span>, hosted on GitHub Pages.'
 expect $H 'data-diagram'; expect $H 'data-enter'
-expect _site/assets/css/site.css '--p-bg: #F3F5FA'
+expect _site/assets/css/site.css '--p-bg: #FFFFFF'
 
-# Task 3
-B=_site/builds/index.html
-expect $B 'Pre-Sales <span translate="no">Claude</span> Toolkit'; expect $B '<span translate="no">MarkItDown</span> web app'; expect $B 'This website'
-expect _site/builds/pre-sales-claude-toolkit/index.html 'RFP Deep Dive'
-expect _site/builds/markitdown-web-app/index.html 'Coming soon.'
-count _site/index.html 'class="card card--row span-4"' 3; expect _site/index.html 'id="builds"'; expect _site/index.html 'See all builds'
-reject _site/builds/markitdown-web-app/index.html '<p></p>'
+# Task 3 (projects; was builds)
+B=_site/projects/index.html
+expect $B 'Pre-Sales <span translate="no">Claude</span> Toolkit'; expect $B '<span translate="no">MarkItDown</span> web app'; expect $B 'Next project'
+expect _site/projects/pre-sales-claude-toolkit/index.html 'RFP Deep Dive'
+expect _site/projects/markitdown-web-app/index.html 'Coming soon.'
+count _site/index.html 'class="card card--row' 3; expect _site/index.html 'id="projects"'; expect _site/index.html 'See all projects'
+reject _site/projects/markitdown-web-app/index.html '<p></p>'
 
 # Task 4
 expect _site/index.html 'First posts coming soon.'; expect _site/writing/index.html 'First posts coming soon.'
@@ -41,7 +41,7 @@ reject _site-unpub/index.html 'First posts coming soon.'
 # Task 5
 T=_site/topics/index.html
 for s in claude-skills ai-tools pre-sales solution-architecture learning-in-public; do expect $T "id=\"$s\""; done
-expect $T 'href="/builds/pre-sales-claude-toolkit/"'; reject _site/index.html 'href="/topics/#'
+expect $T 'href="/projects/pre-sales-claude-toolkit/"'; reject _site/index.html 'href="/topics/#'
 expect _site-unpub/index.html 'href="/topics/#claude-skills"'; reject _site-unpub/index.html 'href="/topics/#pre-sales"'
 expect _site-unpub/index.html '<span class="pill">Learning in public</span>'
 
@@ -51,8 +51,18 @@ for t in 'Sultan Qaboos University' '<span translate="no">Mendix</span> Rapid De
 reject $A 'Eight partners'; reject $A "I'm"
 expect _site/tools/index.html 'didn’t build'; expect _site/tools/index.html 'LLM Council'
 expect _site/changelog/index.html '27 November 2026'; expect _site/404.html 'href="/"'
-expect _site/index.html 'How a bid comes together'; expect _site/index.html 'id="hub"'
 [ ! -e index-v2.html ] || { echo "FAIL: index-v2.html still present"; fail=1; }
+
+# Batch 1
+reject $H 'id="hub"'; reject $H 'id="process"'; reject $H 'How a bid comes together'; reject $H 'Biggest bid'; reject $A 'Biggest bid'
+expect $H '<h1 id="hero-h">Ahmed Al Omairi</h1>'
+expect $H 'id="projects-h">Projects</h2>'; expect $H 'Things I’ve built with AI.'
+reject $H '/builds/'; reject $T '/builds/'; [ ! -e _site/builds ] || { echo "FAIL: /builds/ still built"; fail=1; }
+# a Coming soon card is plain text, not a link; Next project has no page
+reject $H 'href="/projects/markitdown-web-app/"'; reject $B 'href="/projects/markitdown-web-app/"'
+[ ! -e _site/projects/next-project ] || { echo "FAIL: Next project has a page"; fail=1; }
+reject _site/projects/markitdown-web-app/index.html 'Flask'
+expect _site/changelog/index.html 'New colours, a simpler home page, and Builds renamed Projects.'
 
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail

@@ -10,15 +10,15 @@ plugins:
   - jekyll-seo-tag
 
 collections:
-  builds:
+  projects:
     output: true
-    permalink: /builds/:name/
+    permalink: /projects/:name/
 
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post, permalink: /writing/:title/ }
-  - scope: { path: "", type: builds }
-    values: { layout: build }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
 
 exclude:
   - docs/
@@ -26,5 +26,6 @@ exclude:
   - shots/
   - _site-unpub/
   - README.md
+  - CLAUDE.md
   - Gemfile
   - Gemfile.lock

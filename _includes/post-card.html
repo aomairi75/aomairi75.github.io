@@ -4,6 +4,6 @@
   <h3>{% include notranslate.html text=p.title %}</h3>
   <p>{% include notranslate.html text=p.summary %}</p>
   {%- if p.topics %}
-  <p class="build__tags">{% for slug in p.topics %}{% assign t = site.data.topics | where: "slug", slug | first %}<span class="pill">{{ t.name | default: slug }}</span> {% endfor %}</p>
+  <p class="tag-row">{% for slug in p.topics %}{% assign t = site.data.topics | where: "slug", slug | first %}<span class="pill">{{ t.name | default: slug }}</span> {% endfor %}</p>
   {%- endif %}
 </a>

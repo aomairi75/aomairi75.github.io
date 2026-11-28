@@ -23,42 +23,6 @@
     "trademark": false
   },
   {
-    "file": "flask.svg",
-    "icon": "logos:flask",
-    "name": "Flask",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://flask.pocoo.org/"
-  },
-  {
-    "file": "github.svg",
-    "icon": "logos:github-icon",
-    "name": "GitHub",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://github.com/"
-  },
-  {
-    "file": "jekyll.svg",
-    "icon": "logos:jekyll",
-    "name": "Jekyll",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://jekyllrb.com/"
-  },
-  {
     "file": "md.svg",
     "icon": "file:file-type-markdown",
     "name": "Markdown",
@@ -81,29 +45,6 @@
     "trademark": false
   },
   {
-    "file": "pptx.svg",
-    "icon": "file:file-type-powerpoint",
-    "name": "PowerPoint deck",
-    "kind": "colour",
-    "source": "@iconify-json/vscode-icons@1.2.30",
-    "author": "Roberto Huertas",
-    "licence": "MIT",
-    "url": "https://github.com/vscode-icons/vscode-icons",
-    "trademark": false
-  },
-  {
-    "file": "python.svg",
-    "icon": "logos:python",
-    "name": "Python",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://www.python.org/"
-  },
-  {
     "file": "ui-search.svg",
     "icon": "ui:search",
     "name": "Search",
@@ -115,31 +56,9 @@
     "trademark": false
   },
   {
-    "file": "ui-user.svg",
-    "icon": "ui:user",
-    "name": "User",
-    "kind": "line",
-    "source": "@iconify-json/lucide@1.2.100",
-    "author": "Lucide Contributors",
-    "licence": "ISC",
-    "url": "https://github.com/lucide-icons/lucide",
-    "trademark": false
-  },
-  {
     "file": "ui-users.svg",
     "icon": "ui:users",
     "name": "Users",
-    "kind": "line",
-    "source": "@iconify-json/lucide@1.2.100",
-    "author": "Lucide Contributors",
-    "licence": "ISC",
-    "url": "https://github.com/lucide-icons/lucide",
-    "trademark": false
-  },
-  {
-    "file": "ui-wrench.svg",
-    "icon": "ui:wrench",
-    "name": "Wrench",
     "kind": "line",
     "source": "@iconify-json/lucide@1.2.100",
     "author": "Lucide Contributors",

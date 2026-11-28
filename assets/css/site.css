@@ -1,39 +1,30 @@
-/* Palette B: the v0.2 colours. Cobalt and chalk for the bar, hero and footer, the yellow marker for their buttons, paper between. All text pairs pass WCAG AA. */
+/* Palette (28 Nov 2026): white page, #092328 text, #12544F buttons and links, #2A835F accent on white only,
+   #8BBB92 tints with #092328 text, #092328 dark bands. Every text pair passes WCAG AA; see CLAUDE.md, Colours. */
 :root {
-  --p-bg: #F3F5FA; --p-surface: #E6EAF4; --p-ink: #13235A; --p-muted: #56618A;
-  --p-accent: #1B3A8C; --p-accent-ink: #E8EFFF; --p-action: #1B3A8C; --p-action-ink: #E8EFFF;
-  --p-inv-bg: #1B3A8C; --p-inv-surface: #142C6E; --p-inv-ink: #E8EFFF; --p-inv-muted: #C3CFF0;
-  --p-inv-accent: #FFE04B; --p-inv-accent-ink: #13235A; --p-inv-action: #FFE04B; --p-inv-action-ink: #13235A;
-  --ground-bg: #D5DCEC; /* the icon panels */
+  --p-bg: #FFFFFF; --p-surface: #eaf3eb; --p-ink: #092328; --p-muted: #3E5A5E;
+  --p-accent: #2A835F; --p-accent-ink: #FFFFFF; --p-action: #12544F; --p-action-ink: #FFFFFF;
+  --p-inv-bg: #092328; --p-inv-surface: #1d3539; --p-inv-ink: #FFFFFF; --p-inv-muted: #B9CBC8;
+  --p-inv-accent: #8BBB92; --p-inv-accent-ink: #092328; --p-inv-action: #8BBB92; --p-inv-action-ink: #092328;
+  --ground-bg: #d1e4d3; /* the icon panels: a #8BBB92 tint */
   --font-display: "Hanken Grotesk", system-ui, sans-serif;
   --font-text: "Hanken Grotesk", system-ui, sans-serif;
   --display-weight: 400;
   --display-tracking: -0.03em;
   --display-tracking-xl: -0.038em;
 }
-/* The bar and the hero stand on cobalt, as in v0.2 (the kit's inverse ground tokens). */
-.nav, .hero {
-  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
-  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink); --card: var(--p-inv-surface);
-  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
-  background: var(--bg); color: var(--ink);
-}
-
+/* Links in #12544F, the accent on hover (on a dark band both resolve to #8BBB92). */
+a:not(.btn):not(.card):not(.nav__logo) { color: var(--action); }
+a:not(.btn):not(.card):not(.nav__logo):hover { color: var(--accent); }
+/* Tags: a #8BBB92 tint with dark text; a status tag is the accent on white. */
+.pill { background: var(--ground-bg); border-color: transparent; color: var(--p-ink); }
+.pill.pill--status { background: #FFFFFF; border-color: currentColor; color: var(--p-accent); }
 
 /* Page CSS: only what sits inside a visual. */
 .hero__media .dg { position: absolute; inset: 0; }
-/* The float card would cover the stacked diagram on a phone. */
-@media (max-width: 639px) { .hero .ly-float { display: none; } }
 /* The client's monogram has two letters, so its tile widens to fit them. */
 .mark.mark--initial, .footer .nav__logo .mark.mark--initial { width: auto; min-width: 1em; padding-inline: .2em; }
-/* Build cards: the tools each build uses, as real icons on the panel. */
-.build__icons { --p-h: 168px; display: flex; align-items: center; justify-content: center; gap: var(--s-4); }
-.build__tags { display: flex; gap: var(--s-2); margin-top: var(--s-4); }
+/* Project cards: the tools each project uses, as real icons on the panel. */
+.project__icons { --p-h: 168px; display: flex; align-items: center; justify-content: center; gap: var(--s-4); }
+.tag-row { display: flex; gap: var(--s-2); margin-top: var(--s-4); }
 .home__more { margin-top: var(--s-7); }
-@media (max-width: 639px) { .build__icons { --p-h: 208px; } .build__icons .ic-tile--56 { --tile: 48px; } }
-/* The documents a bid moves through, beside the steps. */
-.process__files { --p-h: 100%; min-height: 320px; display: grid; grid-template-columns: repeat(2, auto); place-content: center; gap: var(--s-6); }
-@media (max-width: 1023px) { .process__files { min-height: 200px; margin-top: var(--s-6); } }
-#hub .build__icons { --p-h: 400px; }
-@media (max-width: 1023px) { #hub .build__icons { --p-h: 200px; } }
-@media (max-width: 639px) { #hub .build__icons { --p-h: 240px; } }
+@media (max-width: 639px) { .project__icons { --p-h: 208px; } .project__icons .ic-tile--56 { --tile: 48px; } }

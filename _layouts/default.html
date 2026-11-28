@@ -6,7 +6,7 @@
 {% seo %}
 {% feed_meta %}
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
-<meta name="theme-color" content="#1B3A8C">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="site-kind" content="other">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="{{ '/' | relative_url }}"><span class="mark mark--initial" aria-hidden="true">AO</span>Ahmed Al Omairi</a>
     <nav class="nav__links" aria-label="Main">
-      {%- assign nav = "builds:Builds,writing:Writing,topics:Topics,tools:Tools,about:About" | split: "," %}
+      {%- assign nav = "projects:Projects,writing:Writing,topics:Topics,tools:Tools,about:About" | split: "," %}
       {%- for item in nav %}{% assign parts = item | split: ":" %}{% assign href = '/' | append: parts[0] | append: '/' %}
       <div class="nav__item"><a class="nav__link" href="{{ href | relative_url }}"{% if page.url contains href %} aria-current="page"{% endif %}>{{ parts[1] }}</a></div>
       {%- endfor %}
@@ -69,7 +69,7 @@
           <p class="footer__lede">Ahmed Al Omairi, Muscat. Built with <span translate="no">Claude</span>, hosted on GitHub Pages.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Work</h3><ul>
-          <li><a href="{{ '/builds/' | relative_url }}">Builds</a></li>
+          <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
           <li><a href="{{ '/writing/' | relative_url }}">Writing</a></li>
           <li><a href="{{ '/topics/' | relative_url }}">Topics</a></li>
         </ul></div>

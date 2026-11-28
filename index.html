@@ -6,11 +6,11 @@ moment: word-highlight
   <div class="wrap"><div class="hero-text grid hero__grid">
     <div class="hero__text span-5">
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Version 0.3. Unfinished on purpose, updated as I go.</p>
-      <h1 id="hero-h">Ahmed Al Omairi, pre‑sales in Muscat</h1>
+      <h1 id="hero-h">Ahmed Al Omairi</h1>
       <p class="hero__lead">I turn what a client asks for, and what a group of technology partners can deliver, into one clear proposal. 30+ so far, most for government.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="mailto:a.omairi75@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        <a class="btn btn--secondary" href="#builds">See my builds</a>
+        <a class="btn btn--secondary" href="#projects">See my projects</a>
       </div>
     </div>
     <div class="hero__media span-6 start-7" data-visual>
@@ -24,24 +24,22 @@ moment: word-highlight
           { "label": "What it costs", "icon": "xlsx", "children": [ { "label": "Priced in Excel", "done": true } ] }
         ] }
       }</script></div>
-      <div class="ly-float">
-        <div class="ly-float__row"><span>Biggest bid</span><span>8 partners</span></div>
-        <div class="ly-float__title">One proposal</div>
-      </div>
     </div>
   </div></div>
 </section>
 
-<section class="section" id="builds" aria-labelledby="builds-h" style="--hm: 2">
+<section class="section" id="projects" aria-labelledby="projects-h" style="--hm: 2">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="builds-h">Featured builds. <span class="muted">Each one is a real tool I use.</span></h2>
+      <h2 id="projects-h">Projects</h2>
+      <p class="t-lead measure">Things I’ve built with AI.</p>
     </div>
     <div class="grid">
-      {%- assign featured = site.builds | where: "featured", true | sort: "order" %}
-      {%- for b in featured limit: 3 %}{% include build-card.html build=b %}{% endfor %}
+      {%- assign featured = site.projects | where: "featured", true | sort: "order" %}
+      {%- for b in featured limit: 2 %}{% include project-card.html project=b %}{% endfor %}
+      {%- include project-card.html title="Next project" %}
     </div>
-    <p class="home__more"><a class="link" href="{{ '/builds/' | relative_url }}">See all builds</a></p>
+    <p class="home__more"><a class="link" href="{{ '/projects/' | relative_url }}">See all projects</a></p>
     {%- if site.posts.size == 0 %}
     <p class="home__more t-lead">First posts coming soon.</p>
     {%- endif %}
@@ -58,7 +56,7 @@ moment: word-highlight
       {%- for p in site.posts limit: 6 %}{% include post-card.html post=p %}{% endfor %}
     </div>
     <p class="home__more"><a class="link" href="{{ '/writing/' | relative_url }}">Read all writing</a></p>
-    <p class="home__topics build__tags">
+    <p class="home__topics tag-row">
       {%- for t in site.data.topics %}{% assign n = site.posts | where_exp: "p", "p.topics contains t.slug" | size %}{% if n > 0 %}
       <a class="pill" href="{{ '/topics/#' | append: t.slug | relative_url }}">{{ t.name }} <span class="muted">{{ n }}</span></a>{% endif %}{% endfor %}
     </p>
@@ -66,27 +64,6 @@ moment: word-highlight
 </section>
 {%- endif %}
 
-<section class="section" id="process" aria-labelledby="process-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="process-h">How a bid comes together, in 5 steps</h2>
-      <p class="t-lead measure">Every tender is different, but most of mine follow these five steps.</p>
-    </div>
-    <div class="grid">
-      <ol class="rows span-6">
-        <li><span class="rows__name">1. Read the tender</span><p>Deadline, title and scope first. They tell me how much time and effort the bid needs.</p></li>
-        <li><span class="rows__name">2. Find the real need</span><p>Read the RFP for what the client intends, not only what it lists. Send clarification questions where it’s unclear.</p></li>
-        <li><span class="rows__name">3. Line up the partners</span><p>Infrastructure, security, technology, implementation and specialist products, all agreeing on one approach.</p></li>
-        <li><span class="rows__name">4. Price it</span><p>Build the commercial model in {% include notranslate.html text='Excel' %} before any proposal text is written.</p></li>
-        <li><span class="rows__name">5. Write and present</span><p>Technical proposal, commercial proposal and the presentation, all telling the same story.</p></li>
-      </ol>
-      <div class="panel process__files span-6 start-7" role="img" aria-label="The files a bid moves through: the RFP as a PDF, the pricing in Excel, the proposal in Word and the presentation in PowerPoint.">
-        {%- assign files = 'pdf,xlsx,docx,pptx' | split: ',' %}{% for id in files %}
-        <span class="ic-tile ic-tile--72"><img class="ic" data-icon="{{ id }}" src="{{ '/assets/icons/' | append: id | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section statement" id="why" data-moment="word-highlight" aria-label="Why it matters">
   <div class="wrap">
@@ -95,19 +72,3 @@ moment: word-highlight
   </div>
 </section>
 
-<section class="section" id="hub" aria-labelledby="hub-h" style="--hm: 2">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="hub-h">Pages on this site</h2>
-    </div>
-    <div class="grid">
-      {%- assign hub = 'builds|Builds|Things I’ve built with AI.|claude md xlsx;writing|Writing|Notes and articles on technology and AI.|md;tools|Tools I use|Tools I use but didn’t build.|ui-wrench;about|About|Technical sales and pre-sales in Muscat, Oman.|ui-user' | split: ';' %}
-      {%- for h in hub %}{% assign f = h | split: '|' %}
-      <a class="card card--row span-3" href="{{ '/' | append: f[0] | append: '/' | relative_url }}">
-        <h3>{{ f[1] }}</h3>
-        {% assign line = f[2] %}<p>{% include notranslate.html text=line %}</p>
-        <div class="panel build__icons" role="img" aria-label="{{ f[1] }}">{% assign ids = f[3] | split: " " %}{% for id in ids %}<span class="ic-tile ic-tile--56"><img class="ic" data-icon="{{ id }}" src="{{ '/assets/icons/' | append: id | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}</div>
-      </a>{% endfor %}
-    </div>
-  </div>
-</section>

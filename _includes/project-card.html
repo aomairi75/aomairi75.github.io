@@ -1,0 +1,21 @@
+{%- comment -%} A project card. Pass project=<doc>, or title="..." for a card with no page yet. A "Coming soon" card is not a link. {%- endcomment -%}
+{%- assign b = include.project -%}
+{%- assign title = b.title | default: include.title -%}
+{%- assign hl = include.level | default: 3 -%}
+{%- if b == nil or b.status == "Coming soon" %}
+<div class="card card--row m-nolift span-4">
+  <h{{ hl }} class="t-card">{% include notranslate.html text=title %}</h{{ hl }}>
+  <p>Coming soon.</p>
+</div>
+{%- else %}
+<a class="card card--row span-4" href="{{ b.url | relative_url }}">
+  <h{{ hl }} class="t-card">{% include notranslate.html text=title %}</h{{ hl }}>
+  <p>{% include notranslate.html text=b.what_it_does %}</p>
+  <p class="tag-row"><span class="pill">{{ b.type }}</span> <span class="pill pill--status">{{ b.status }}</span></p>
+  <div class="panel project__icons" role="img" aria-label="The tools and files {{ b.title }} works with">
+    {%- for id in b.icons %}
+    <span class="ic-tile ic-tile--56"><img class="ic" data-icon="{{ id }}" src="{{ '/assets/icons/' | append: id | append: '.svg' | relative_url }}" alt=""></span>
+    {%- endfor %}
+  </div>
+</a>
+{%- endif %}
