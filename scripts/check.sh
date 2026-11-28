@@ -70,6 +70,7 @@ count $H 'Next project' 1
 reject $H 'project__icons'; reject $B 'project__icons'
 # footer shows when the site was built, so an old browser copy is easy to spot
 expect $H 'Site built '
+expect $H 'more questions about <strong>human intelligence</strong>'
 
 # Toolkit guide: a long read with contents and full skill texts to copy (no downloads)
 G=_site/projects/pre-sales-claude-toolkit/index.html
