@@ -22,3 +22,6 @@
 .build__tags { display: flex; gap: var(--s-2); margin-top: var(--s-4); }
 .home__more { margin-top: var(--s-7); }
 @media (max-width: 639px) { .build__icons { --p-h: 140px; } .build__icons .ic-tile--56 { --tile: 48px; } }
+/* The documents a bid moves through, beside the steps. */
+.process__files { --p-h: 100%; min-height: 320px; display: grid; grid-template-columns: repeat(2, auto); place-content: center; gap: var(--s-6); }
+@media (max-width: 1023px) { .process__files { min-height: 200px; margin-top: var(--s-6); } }

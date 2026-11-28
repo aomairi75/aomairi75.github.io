@@ -28,4 +28,3 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
-  - index-v2.html

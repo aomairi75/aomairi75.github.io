@@ -27,7 +27,7 @@ B=_site/builds/index.html
 expect $B 'Pre-Sales <span translate="no">Claude</span> Toolkit'; expect $B '<span translate="no">MarkItDown</span> web app'; expect $B 'This website'
 expect _site/builds/pre-sales-claude-toolkit/index.html 'RFP Deep Dive'
 expect _site/builds/markitdown-web-app/index.html 'Coming soon.'
-count _site/index.html 'class="card card--row' 3; expect _site/index.html 'id="builds"'; expect _site/index.html 'See all builds'
+count _site/index.html 'class="card card--row span-4"' 3; expect _site/index.html 'id="builds"'; expect _site/index.html 'See all builds'
 reject _site/builds/markitdown-web-app/index.html '<p></p>'
 
 # Task 4
@@ -44,6 +44,15 @@ for s in claude-skills ai-tools pre-sales solution-architecture learning-in-publ
 expect $T 'href="/builds/pre-sales-claude-toolkit/"'; reject _site/index.html 'href="/topics/#'
 expect _site-unpub/index.html 'href="/topics/#claude-skills"'; reject _site-unpub/index.html 'href="/topics/#pre-sales"'
 expect _site-unpub/index.html '<span class="pill">Learning in public</span>'
+
+# Task 6
+A=_site/about/index.html
+for t in 'Sultan Qaboos University' '<span translate="no">Mendix</span> Rapid Developer' 'Technical Sales Focal Point' '8 partners' 'data-moment'; do expect $A "$t"; done
+reject $A 'Eight partners'; reject $A "I'm"
+expect _site/tools/index.html 'didn’t build'; expect _site/tools/index.html 'LLM Council'
+expect _site/changelog/index.html '27 November 2026'; expect _site/404.html 'href="/"'
+expect _site/index.html 'How a bid comes together'; expect _site/index.html 'id="hub"'
+[ ! -e index-v2.html ] || { echo "FAIL: index-v2.html still present"; fail=1; }
 
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail

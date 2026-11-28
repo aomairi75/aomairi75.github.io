@@ -1,0 +1,23 @@
+---
+layout: default
+title: Tools I use
+description: Tools Ahmed Al Omairi uses but did not build, who made them and how he uses each one.
+---
+<section class="section" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h1 id="tools-h">Tools I use</h1>
+      <p class="t-lead measure">Tools I use but didn’t build: who made each one, and how I use it.</p>
+    </div>
+    <ul class="rows">
+      {%- for t in site.data.tools %}
+      <li>
+        <span class="rows__name">{% include notranslate.html text=t.name %}</span>
+        <p>{% if t.use %}{{ t.use }}{% else %}How I use it: coming soon.{% endif %}</p>
+        <span class="rows__value">{% if t.maker_url %}<a class="link" href="{{ t.maker_url }}">{{ t.maker }}</a>{% elsif t.maker %}{{ t.maker }}{% else %}Maker: coming soon{% endif %}</span>
+      </li>
+      {%- endfor %}
+      <li><span class="rows__name">More tools</span><p>Coming soon.</p></li>
+    </ul>
+  </div>
+</section>
