@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmed Al Omairi | Technical sales and pre-sales, Muscat</title>
+  <meta name="description" content="Ahmed Al Omairi, technical sales and pre-sales professional in Muscat, Oman, learning in public and building small tools with AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <style>
+    /* ---- Colours and type: change these to restyle the whole page ---- */
+    :root {
+      --paper: #F3F5F7;
+      --ink: #1C2430;
+      --muted: #55606E;
+      --rule: #CCD3DA;
+      --teal: #0F6B6B;
+      --teal-tint: #DCEDEC;
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: "Literata", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+
+    a { color: var(--teal); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+
+    .page {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    /* ---- Top: name and version stamp ---- */
+    .hero { margin-bottom: 4.5rem; }
+
+    .stamp {
+      display: inline-block;
+      margin: 0 0 2rem;
+      padding: 0.3rem 0.75rem;
+      border: 1.5px dashed var(--teal);
+      border-radius: 4px;
+      background: var(--teal-tint);
+      color: var(--teal);
+      font-family: var(--display);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 9vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .role {
+      max-width: 34ch;
+      margin: 1.5rem 0 0;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    /* ---- Sections: heading on the left, content on the right ---- */
+    section {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      gap: 2rem;
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+
+    .content { max-width: 38rem; }
+    .content > :first-child { margin-top: 0; }
+    .content > :last-child { margin-bottom: 0; }
+
+    h3 {
+      margin: 1.75rem 0 0.25rem;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+    .content > h3:first-child { margin-top: 0; }
+
+    .meta { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
+
+    ul { margin: 0.5rem 0 1rem; padding-left: 1.2rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .note { color: var(--muted); font-style: italic; }
+
+    /* ---- Changelog: the record of how the site grows ---- */
+    .log { list-style: none; padding: 0; margin: 0; }
+    .log li {
+      position: relative;
+      padding: 0 0 1.25rem 1.5rem;
+      border-left: 2px solid var(--rule);
+    }
+    .log li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0.45rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--teal);
+    }
+    .log li.done::before { background: var(--teal); }
+    .log li:last-child { border-left-color: transparent; }
+    .log strong { font-family: var(--display); font-weight: 500; }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---- Phones and small screens ---- */
+    @media (max-width: 720px) {
+      .page { padding-top: 2.5rem; }
+      section { grid-template-columns: 1fr; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <p class="stamp">Version 0.1. Work in progress, updated as I go.</p>
+      <h1>Ahmed<br>Al Omairi</h1>
+      <p class="role">Technical sales and pre-sales in Muscat, Oman. Learning in public, and building small tools with AI along the way.</p>
+    </header>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="content">
+        <p>I work in technical sales and pre-sales, helping government and enterprise organisations in Oman and the Gulf plan their digital transformation projects.</p>
+        <p>Most of my work sits between people: clients, technology vendors and delivery teams. I turn technical detail into clear proposals and keep multi-vendor bids moving.</p>
+        <p>I call myself a generalist. I have studied information systems, worked as a motion designer and now work in sales. This site is where I collect what I do and what I learn, and I'm growing toward a technology consultant role.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="content">
+        <h3>Technical Sales Focal Point</h3>
+        <p class="meta">NTG / RQMNA, Muscat. 2024 to now.</p>
+        <ul>
+          <li>Pre-sales and bid management for government and semi-government entities.</li>
+          <li>Solution architecture documentation and the technical sections of proposals.</li>
+          <li>Coordinating several technology vendors on a single bid.</li>
+          <li>Contributed to more than 25 government proposal packages.</li>
+        </ul>
+
+        <h3>Freelance motion designer</h3>
+        <p class="meta">2020 to 2023.</p>
+        <p>Animation and motion graphics work alongside my studies.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="content">
+        <ul>
+          <li>Pre-sales and bid management</li>
+          <li>Solution documentation and proposal writing</li>
+          <li>Multi-vendor coordination</li>
+          <li>Explaining technical ideas in plain language</li>
+          <li>Using AI tools, mainly Claude, in day-to-day work</li>
+        </ul>
+        <p>Platforms I work with on the sales side: Mendix, IBM webMethods, WSO2, Planisware, and IBM OpenPages and watsonx.governance.</p>
+      </div>
+    </section>
+
+    <section id="building">
+      <h2>What I'm building</h2>
+      <div class="content">
+        <h3>MarkItDown web app</h3>
+        <p>A small Flask web app that converts files into Markdown, so documents are easier to work with in AI tools. Write-up coming soon.</p>
+
+        <h3>A beginner's guide to Claude skills</h3>
+        <p>What Claude skills are, how I use them at work, and what I've learned so far. In progress.</p>
+
+        <h3>This website</h3>
+        <p>Built and published by me on GitHub Pages. I'm learning Git and web basics as I go.</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education and certifications</h2>
+      <div class="content">
+        <h3>BSc Management Information Systems</h3>
+        <p class="meta">Sultan Qaboos University. 2017 to 2023.</p>
+        <p>Student representative and Vice President of the Information Systems Group, 2021 to 2022.</p>
+
+        <h3>Certifications</h3>
+        <ul>
+          <li>Mendix Rapid Developer</li>
+        </ul>
+
+        <h3>Currently studying</h3>
+        <p>TOGAF, pre-sales and integration topics.</p>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <h2>Changelog</h2>
+      <div class="content">
+        <ol class="log">
+          <li class="done"><strong>27 November 2026.</strong> First version published: one page, in English.</li>
+          <li><strong>Next.</strong> The About section rewritten in my own words.</li>
+          <li><strong>Then.</strong> A full write-up of the MarkItDown app, and the first part of the Claude skills guide.</li>
+          <li><strong>Later.</strong> An Arabic version of the site.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ahmed Al Omairi, Muscat. Code on <a href="https://github.com/aomairi75/aomairi75.github.io">GitHub</a>. Contact details are coming in a later version.</p>
+    </footer>
+
+  </main>
+</body>
+</html>
