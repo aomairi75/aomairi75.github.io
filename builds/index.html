@@ -11,7 +11,7 @@ description: Things Ahmed Al Omairi has built with AI. Each one is a real tool h
     </div>
     <div class="grid">
       {%- assign builds = site.builds | sort: "order" %}
-      {%- for b in builds %}{% include build-card.html build=b %}{% endfor %}
+      {%- for b in builds %}{% include build-card.html build=b level=2 %}{% endfor %}
     </div>
   </div>
 </section>

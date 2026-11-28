@@ -1,5 +1,6 @@
 ---
 layout: default
+moment: word-highlight
 ---
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text grid hero__grid">
@@ -31,10 +32,10 @@ layout: default
   </div></div>
 </section>
 
-<section class="section" id="builds" aria-labelledby="builds-h">
+<section class="section" id="builds" aria-labelledby="builds-h" style="--hm: 2">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="builds-h">Builds made with AI. <span class="muted">Each one is a real tool I use.</span></h2>
+      <h2 id="builds-h">Featured builds. <span class="muted">Each one is a real tool I use.</span></h2>
     </div>
     <div class="grid">
       {%- assign featured = site.builds | where: "featured", true | sort: "order" %}
@@ -72,14 +73,14 @@ layout: default
       <p class="t-lead measure">Every tender is different, but most of mine follow these five steps.</p>
     </div>
     <div class="grid">
-      <ol class="rows span-7">
+      <ol class="rows span-6">
         <li><span class="rows__name">1. Read the tender</span><p>Deadline, title and scope first. They tell me how much time and effort the bid needs.</p></li>
         <li><span class="rows__name">2. Find the real need</span><p>Read the RFP for what the client intends, not only what it lists. Send clarification questions where it’s unclear.</p></li>
         <li><span class="rows__name">3. Line up the partners</span><p>Infrastructure, security, technology, implementation and specialist products, all agreeing on one approach.</p></li>
         <li><span class="rows__name">4. Price it</span><p>Build the commercial model in {% include notranslate.html text='Excel' %} before any proposal text is written.</p></li>
         <li><span class="rows__name">5. Write and present</span><p>Technical proposal, commercial proposal and the presentation, all telling the same story.</p></li>
       </ol>
-      <div class="panel process__files span-5" data-visual>
+      <div class="panel process__files span-6 start-7" role="img" aria-label="The files a bid moves through: the RFP as a PDF, the pricing in Excel, the proposal in Word and the presentation in PowerPoint.">
         {%- assign files = 'pdf,xlsx,docx,pptx' | split: ',' %}{% for id in files %}
         <span class="ic-tile ic-tile--72"><img class="ic" data-icon="{{ id }}" src="{{ '/assets/icons/' | append: id | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
       </div>
@@ -87,18 +88,25 @@ layout: default
   </div>
 </section>
 
-<section class="section" id="hub" aria-labelledby="hub-h">
+<section class="section statement" id="why" data-moment="word-highlight" aria-label="Why it matters">
+  <div class="wrap">
+    <p class="t-label">Why it matters</p>
+    <p class="mo-wh__text">What keeps me watching a story is the philosophy and psychology, why people choose what they choose. That turns out to be useful at work too. Why a client wants something matters as much as <strong>what they ask for</strong>.</p>
+  </div>
+</section>
+
+<section class="section" id="hub" aria-labelledby="hub-h" style="--hm: 2">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="hub-h">The rest of the site</h2>
+      <h2 id="hub-h">Pages on this site</h2>
     </div>
     <div class="grid">
-      {%- assign hub = 'builds|Builds|Things I’ve built with AI.|claude,writing|Writing|Notes and articles on technology and AI.|md,tools|Tools I use|Tools I use but didn’t build.|ui-wrench,about|About|Technical sales and pre-sales in Muscat, Oman.|ui-user' | split: ',' %}
+      {%- assign hub = 'builds|Builds|Things I’ve built with AI.|claude md xlsx;writing|Writing|Notes and articles on technology and AI.|md;tools|Tools I use|Tools I use but didn’t build.|ui-wrench;about|About|Technical sales and pre-sales in Muscat, Oman.|ui-user' | split: ';' %}
       {%- for h in hub %}{% assign f = h | split: '|' %}
       <a class="card card--row span-3" href="{{ '/' | append: f[0] | append: '/' | relative_url }}">
         <h3>{{ f[1] }}</h3>
         {% assign line = f[2] %}<p>{% include notranslate.html text=line %}</p>
-        <div class="panel build__icons" data-visual><span class="ic-tile ic-tile--56"><img class="ic" data-icon="{{ f[3] }}" src="{{ '/assets/icons/' | append: f[3] | append: '.svg' | relative_url }}" alt=""></span></div>
+        <div class="panel build__icons" role="img" aria-label="{{ f[1] }}">{% assign ids = f[3] | split: " " %}{% for id in ids %}<span class="ic-tile ic-tile--56"><img class="ic" data-icon="{{ id }}" src="{{ '/assets/icons/' | append: id | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}</div>
       </a>{% endfor %}
     </div>
   </div>
