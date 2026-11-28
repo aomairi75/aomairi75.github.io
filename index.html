@@ -7,146 +7,215 @@
   <meta name="description" content="Ahmed Al Omairi, technical sales and pre-sales professional in Muscat, Oman, learning in public and building small tools with AI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <style>
     /* ---- Colours and type: change these to restyle the whole page ---- */
     :root {
-      --paper: #F3F5F7;
-      --ink: #1C2430;
-      --muted: #55606E;
-      --rule: #CCD3DA;
-      --teal: #0F6B6B;
-      --teal-tint: #DCEDEC;
-      --display: "Bricolage Grotesque", system-ui, sans-serif;
-      --body: "Literata", Georgia, serif;
+      --limestone: #F5F6F3;   /* page: Muscat whitewash */
+      --ink: #1A2233;         /* text */
+      --slate: #5A6372;       /* secondary text */
+      --indigo: #2B3F8C;      /* official ink: stamp, links, focus */
+      --frankincense: #B8862F;/* small accents only */
+      --rule: #D3D7DC;        /* dividers */
+      --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+      --body: "Source Serif 4", Georgia, serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--limestone);
       color: var(--ink);
       font-family: var(--body);
       font-size: 1.0625rem;
       line-height: 1.7;
     }
 
-    a { color: var(--teal); text-underline-offset: 3px; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+    a {
+      color: var(--indigo);
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(43, 63, 140, 0.4);
+    }
+    a:hover {
+      text-decoration-color: var(--frankincense);
+      text-decoration-thickness: 2px;
+    }
+    a:focus-visible {
+      outline: 3px solid var(--indigo);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
 
     .page {
-      max-width: 60rem;
+      max-width: 64rem;
       margin: 0 auto;
       padding: 4rem 1.5rem 5rem;
     }
 
-    /* ---- Top: name and version stamp ---- */
-    .hero { margin-bottom: 4.5rem; }
+    /* ---- Cover sheet: framed hero with printer's corner marks ---- */
+    .hero {
+      position: relative;
+      margin-bottom: 4.5rem;
+      padding: clamp(1.75rem, 5vw, 3.5rem);
+      border: 1px solid var(--rule);
+    }
 
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      pointer-events: none;
+      --mark: linear-gradient(var(--ink), var(--ink));
+      background:
+        var(--mark) top left / 20px 1.5px no-repeat,
+        var(--mark) top left / 1.5px 20px no-repeat,
+        var(--mark) top right / 20px 1.5px no-repeat,
+        var(--mark) top right / 1.5px 20px no-repeat,
+        var(--mark) bottom left / 20px 1.5px no-repeat,
+        var(--mark) bottom left / 1.5px 20px no-repeat,
+        var(--mark) bottom right / 20px 1.5px no-repeat,
+        var(--mark) bottom right / 1.5px 20px no-repeat;
+    }
+
+    /* The one bold element: an official ink stamp */
     .stamp {
       display: inline-block;
-      margin: 0 0 2rem;
-      padding: 0.3rem 0.75rem;
-      border: 1.5px dashed var(--teal);
-      border-radius: 4px;
-      background: var(--teal-tint);
-      color: var(--teal);
+      max-width: 22rem;
+      margin: 0 0 2.75rem;
+      padding: 0.55rem 1rem 0.6rem;
+      border: 4px double var(--indigo);
+      border-radius: 3px;
+      color: var(--indigo);
       font-family: var(--display);
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-stretch: 88%;
+      font-weight: 650;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      transform: rotate(-2.5deg);
+      transform-origin: left center;
+      animation: press 520ms cubic-bezier(0.2, 0.9, 0.3, 1.15) 250ms backwards;
+    }
+
+    @keyframes press {
+      from { opacity: 0; transform: scale(1.18) rotate(-6deg); }
+      to   { opacity: 1; transform: scale(1) rotate(-2.5deg); }
     }
 
     h1 {
       margin: 0;
       font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(2.8rem, 9vw, 6rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
+      font-stretch: 62%;
+      font-weight: 800;
+      font-size: clamp(3.75rem, 16vw, 10rem);
+      line-height: 0.86;
+      letter-spacing: -0.01em;
     }
 
     .role {
-      max-width: 34ch;
-      margin: 1.5rem 0 0;
+      max-width: 36ch;
+      margin: 1.75rem 0 0;
       font-family: var(--display);
-      font-weight: 500;
-      font-size: clamp(1.25rem, 3vw, 1.6rem);
-      line-height: 1.35;
-      color: var(--muted);
+      font-stretch: 100%;
+      font-weight: 400;
+      font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+      line-height: 1.4;
+      color: var(--slate);
     }
 
-    /* ---- Sections: heading on the left, content on the right ---- */
+    /* ---- Document pages: margin heading on the left, content on the right ---- */
     section {
       display: grid;
-      grid-template-columns: 13rem 1fr;
+      grid-template-columns: 14rem 1fr;
       gap: 2rem;
-      padding: 2.25rem 0;
+      padding: 2.5rem 0;
       border-top: 1px solid var(--rule);
     }
 
     h2 {
       margin: 0;
       font-family: var(--display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      line-height: 1.4;
+      font-stretch: 125%;
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      padding-top: 0.15rem;
     }
 
-    .content { max-width: 38rem; }
+    .content { max-width: 40rem; }
     .content > :first-child { margin-top: 0; }
     .content > :last-child { margin-bottom: 0; }
 
     h3 {
-      margin: 1.75rem 0 0.25rem;
+      margin: 2rem 0 0.2rem;
       font-family: var(--display);
-      font-weight: 500;
-      font-size: 1.1rem;
+      font-stretch: 100%;
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.35;
     }
     .content > h3:first-child { margin-top: 0; }
 
-    .meta { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
+    .meta { margin: 0 0 0.6rem; color: var(--slate); font-size: 0.95rem; }
 
     ul { margin: 0.5rem 0 1rem; padding-left: 1.2rem; }
     li { margin-bottom: 0.35rem; }
+    ul li::marker { color: var(--slate); }
 
-    .note { color: var(--muted); font-style: italic; }
-
-    /* ---- Changelog: the record of how the site grows ---- */
+    /* ---- Changelog as a revision log ---- */
     .log { list-style: none; padding: 0; margin: 0; }
+
     .log li {
-      position: relative;
-      padding: 0 0 1.25rem 1.5rem;
-      border-left: 2px solid var(--rule);
+      display: grid;
+      grid-template-columns: 0.75rem 10rem 1fr;
+      column-gap: 1rem;
+      align-items: baseline;
+      margin: 0;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--rule);
     }
+    .log li:first-child { padding-top: 0; }
+    .log li:last-child { border-bottom: 0; padding-bottom: 0; }
+
     .log li::before {
       content: "";
-      position: absolute;
-      left: -7px;
-      top: 0.45rem;
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--paper);
-      border: 2px solid var(--teal);
+      border: 2px solid var(--frankincense);
+      transform: translateY(-1px);
     }
-    .log li.done::before { background: var(--teal); }
-    .log li:last-child { border-left-color: transparent; }
-    .log strong { font-family: var(--display); font-weight: 500; }
+    .log li.done::before { background: var(--frankincense); }
+
+    .log strong {
+      font-family: var(--display);
+      font-stretch: 100%;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
 
     footer {
       margin-top: 3rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--rule);
-      color: var(--muted);
+      color: var(--slate);
       font-size: 0.9rem;
     }
 
     /* ---- Phones and small screens ---- */
     @media (max-width: 720px) {
-      .page { padding-top: 2.5rem; }
-      section { grid-template-columns: 1fr; gap: 0.75rem; }
+      .page { padding: 2.5rem 1.25rem 4rem; }
+      .hero { margin-bottom: 3rem; }
+      h1 { font-size: 20vw; }
+      .stamp { margin-bottom: 2rem; font-size: 0.88rem; }
+      section { grid-template-columns: 1fr; gap: 0.75rem; padding: 2rem 0; }
+      .log li { grid-template-columns: 0.75rem 1fr; row-gap: 0.15rem; }
+      .log li > :not(strong) { grid-column: 2; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stamp { animation: none; }
     }
   </style>
 </head>
@@ -235,10 +304,10 @@
       <h2>Changelog</h2>
       <div class="content">
         <ol class="log">
-          <li class="done"><strong>27 November 2026.</strong> First version published: one page, in English.</li>
-          <li><strong>Next.</strong> The About section rewritten in my own words.</li>
-          <li><strong>Then.</strong> A full write-up of the MarkItDown app, and the first part of the Claude skills guide.</li>
-          <li><strong>Later.</strong> An Arabic version of the site.</li>
+          <li class="done"><strong>27 November 2026.</strong> <span>First version published: one page, in English.</span></li>
+          <li><strong>Next.</strong> <span>The About section rewritten in my own words.</span></li>
+          <li><strong>Then.</strong> <span>A full write-up of the MarkItDown app, and the first part of the Claude skills guide.</span></li>
+          <li><strong>Later.</strong> <span>An Arabic version of the site.</span></li>
         </ol>
       </div>
     </section>
