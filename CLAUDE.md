@@ -1,12 +1,12 @@
 # Site rules
 
-Personal site of Ahmed Al Omairi: portfolio and blog. Jekyll, hosted on GitHub Pages.
+Personal site of Ahmed Al Omairi: mostly a personal tech blog, plus a Builds section for things he makes with AI. Built with Jekyll, hosted on GitHub Pages.
 
 ## Content
-- Present Ahmed as a technical sales / pre-sales professional who builds with AI tools. Not a software developer or DevOps engineer.
+- Ahmed is a technical sales / pre-sales professional who builds with AI tools. Not a software developer or DevOps engineer.
 - Never add employer, client or ministry names, tender or RFP numbers, prices, partner terms, or text from proposals.
 - Only use facts Ahmed has given. Anything not written yet shows "Coming soon".
-- Plain, professional English. Short paragraphs. No hype words. Curly apostrophes.
+- Voice: tech blogger / tech journalist. First person, conversational, a strong opening line, concrete examples. Honest about level ("learning in public"). No hype or buzzwords. CV and certificate facts stay exact.
 
 ## Colours
 Set in `assets/css/site.css` (`:root`). Text must pass WCAG AA.
@@ -23,7 +23,6 @@ Set in `assets/css/site.css` (`:root`). Text must pass WCAG AA.
 - Ahmed is new to git: give exact commands, one step at a time, and say what each does.
 
 ## Skills
-- Do not use design-taste-frontend on this site. Its checks fight the site's design.
-- Use frontend-design only for visual or layout changes.
+- Design: use design-taste-frontend for visual or layout changes. Do not also use frontend-design. If the skill disagrees with the Colours section, the Colours section wins.
 - When the prompt is a clear spec, skip brainstorming and planning skills.
-- Run /ponytail:ponytail-review once at the end of a batch. Fix once; do not loop.
+- Run /ponytail:ponytail-review only when a batch changes layouts, CSS, JavaScript or config. Skip it for text-only batches. Fix once; do not loop.
