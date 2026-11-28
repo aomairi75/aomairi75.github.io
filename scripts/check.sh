@@ -63,6 +63,9 @@ reject $H 'href="/projects/markitdown-web-app/"'; reject $B 'href="/projects/mar
 [ ! -e _site/projects/next-project ] || { echo "FAIL: Next project has a page"; fail=1; }
 reject _site/projects/markitdown-web-app/index.html 'Flask'
 expect _site/changelog/index.html 'New colours, a simpler home page, and Builds renamed Projects.'
+# old /builds/ links are sent to /projects/ by the 404 page; home shows Next project only while there are fewer than 3 featured
+expect _site/404.html 'location.pathname.replace("/builds/", "/projects/")'
+count $H 'Next project' 1
 
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail

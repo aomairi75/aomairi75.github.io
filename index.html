@@ -36,8 +36,8 @@ moment: word-highlight
     </div>
     <div class="grid">
       {%- assign featured = site.projects | where: "featured", true | sort: "order" %}
-      {%- for b in featured limit: 2 %}{% include project-card.html project=b %}{% endfor %}
-      {%- include project-card.html title="Next project" %}
+      {%- for b in featured limit: 3 %}{% include project-card.html project=b %}{% endfor %}
+      {%- if featured.size < 3 %}{% include project-card.html title="Next project" %}{% endif %}
     </div>
     <p class="home__more"><a class="link" href="{{ '/projects/' | relative_url }}">See all projects</a></p>
     {%- if site.posts.size == 0 %}
