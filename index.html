@@ -57,6 +57,10 @@ layout: default
       {%- for p in site.posts limit: 6 %}{% include post-card.html post=p %}{% endfor %}
     </div>
     <p class="home__more"><a class="link" href="{{ '/writing/' | relative_url }}">Read all writing</a></p>
+    <p class="home__topics build__tags">
+      {%- for t in site.data.topics %}{% assign n = site.posts | where_exp: "p", "p.topics contains t.slug" | size %}{% if n > 0 %}
+      <a class="pill" href="{{ '/topics/#' | append: t.slug | relative_url }}">{{ t.name }} <span class="muted">{{ n }}</span></a>{% endif %}{% endfor %}
+    </p>
   </div>
 </section>
 {%- endif %}

@@ -38,5 +38,12 @@ expect _site-unpub/writing/sample-post/index.html 'Sample post'
 expect _site-unpub/index.html 'href="/writing/sample-post/"'; expect _site-unpub/index.html 'Read all writing'
 reject _site-unpub/index.html 'First posts coming soon.'
 
+# Task 5
+T=_site/topics/index.html
+for s in claude-skills ai-tools pre-sales solution-architecture learning-in-public; do expect $T "id=\"$s\""; done
+expect $T 'href="/builds/pre-sales-claude-toolkit/"'; reject _site/index.html 'href="/topics/#'
+expect _site-unpub/index.html 'href="/topics/#claude-skills"'; reject _site-unpub/index.html 'href="/topics/#pre-sales"'
+expect _site-unpub/index.html '<span class="pill">Learning in public</span>'
+
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail
