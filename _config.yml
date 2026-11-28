@@ -1,0 +1,31 @@
+title: Ahmed Al Omairi
+tagline: Technical sales and pre-sales, Muscat
+description: Ahmed Al Omairi, technical sales and pre-sales in Muscat, Oman. Learning in public and building tools with AI.
+url: https://aomairi75.github.io
+lang: en
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+collections:
+  builds:
+    output: true
+    permalink: /builds/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, permalink: /writing/:title/ }
+  - scope: { path: "", type: builds }
+    values: { layout: build }
+
+exclude:
+  - docs/
+  - scripts/
+  - shots/
+  - _site-unpub/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - index-v2.html
