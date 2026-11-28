@@ -68,6 +68,8 @@ expect _site/404.html 'location.pathname.replace("/builds/", "/projects/")'
 count $H 'Next project' 1
 # project cards carry no icon panel
 reject $H 'project__icons'; reject $B 'project__icons'
+# footer shows when the site was built, so an old browser copy is easy to spot
+expect $H 'Site built '
 
 # Toolkit guide: a long read with contents and full skill texts to copy (no downloads)
 G=_site/projects/pre-sales-claude-toolkit/index.html
