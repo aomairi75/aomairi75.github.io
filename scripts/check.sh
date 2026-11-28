@@ -19,7 +19,7 @@ expect $H 'class="skip-link"'; expect $H 'name="theme-color" content="#FFFFFF"'
 for p in projects writing topics tools about changelog; do expect $H "href=\"/$p/\""; done
 expect $H 'id="contact"'; expect $H 'href="/feed.xml"'; expect $H 'Email me'
 expect $H 'Built with <span translate="no">Claude</span>, hosted on GitHub Pages.'
-expect $H 'data-diagram'; expect $H 'data-enter'
+reject $H 'data-diagram'; expect $H 'data-enter'
 expect _site/assets/css/site.css '--p-bg: #FFFFFF'
 
 # Task 3 (projects; was builds)

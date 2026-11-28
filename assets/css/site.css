@@ -5,7 +5,7 @@
   --p-accent: #2A835F; --p-accent-ink: #FFFFFF; --p-action: #12544F; --p-action-ink: #FFFFFF;
   --p-inv-bg: #092328; --p-inv-surface: #1d3539; --p-inv-ink: #FFFFFF; --p-inv-muted: #B9CBC8;
   --p-inv-accent: #8BBB92; --p-inv-accent-ink: #092328; --p-inv-action: #8BBB92; --p-inv-action-ink: #092328;
-  --ground-bg: #d1e4d3; /* the icon panels: a #8BBB92 tint */
+  --ground-bg: #d1e4d3; /* tag background: a #8BBB92 tint */
   --font-display: "Hanken Grotesk", system-ui, sans-serif;
   --font-text: "Hanken Grotesk", system-ui, sans-serif;
   --display-weight: 400;
@@ -20,9 +20,7 @@ a:not(.btn):not(.card):not(.nav__logo):hover { color: var(--accent); }
 .pill.pill--status { background: #FFFFFF; border-color: currentColor; color: var(--p-accent); }
 
 /* Page CSS: only what sits inside a visual. */
-.hero__media .dg { position: absolute; inset: 0; }
 /* The client's monogram has two letters, so its tile widens to fit them. */
 .mark.mark--initial, .footer .nav__logo .mark.mark--initial { width: auto; min-width: 1em; padding-inline: .2em; }
-/* Project cards: the tools each project uses, as real icons on the panel. */
 .tag-row { display: flex; gap: var(--s-2); margin-top: var(--s-4); }
 .home__more { margin-top: var(--s-7); }
