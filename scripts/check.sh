@@ -30,5 +30,13 @@ expect _site/builds/markitdown-web-app/index.html 'Coming soon.'
 count _site/index.html 'class="card card--row' 3; expect _site/index.html 'id="builds"'; expect _site/index.html 'See all builds'
 reject _site/builds/markitdown-web-app/index.html '<p></p>'
 
+# Task 4
+expect _site/index.html 'First posts coming soon.'; expect _site/writing/index.html 'First posts coming soon.'
+expect _site/feed.xml '<feed'; reject _site/feed.xml 'Sample post'
+[ ! -e _site/writing/sample-post ] || { echo 'FAIL: sample post published'; fail=1; }
+expect _site-unpub/writing/sample-post/index.html 'Sample post'
+expect _site-unpub/index.html 'href="/writing/sample-post/"'; expect _site-unpub/index.html 'Read all writing'
+reject _site-unpub/index.html 'First posts coming soon.'
+
 [ $fail = 0 ] && echo "All checks passed"
 exit $fail

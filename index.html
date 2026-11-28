@@ -41,5 +41,22 @@ layout: default
       {%- for b in featured limit: 3 %}{% include build-card.html build=b %}{% endfor %}
     </div>
     <p class="home__more"><a class="link" href="{{ '/builds/' | relative_url }}">See all builds</a></p>
+    {%- if site.posts.size == 0 %}
+    <p class="home__more t-lead">First posts coming soon.</p>
+    {%- endif %}
   </div>
 </section>
+
+{%- if site.posts.size > 0 %}
+<section class="section" id="writing" aria-labelledby="writing-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="writing-h">Latest writing. <span class="muted">Notes and articles on technology and AI.</span></h2>
+    </div>
+    <div class="grid">
+      {%- for p in site.posts limit: 6 %}{% include post-card.html post=p %}{% endfor %}
+    </div>
+    <p class="home__more"><a class="link" href="{{ '/writing/' | relative_url }}">Read all writing</a></p>
+  </div>
+</section>
+{%- endif %}
