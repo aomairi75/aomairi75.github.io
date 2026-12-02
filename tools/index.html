@@ -1,20 +1,20 @@
 ---
 layout: default
-title: Tools I use
-description: Tools Ahmed Al Omairi uses but did not build, who made them and how he uses each one.
+title: Tools
+description: The skills Ahmed Al Omairi has built, with what each one does and where to see how it works.
 ---
 <section class="section" aria-labelledby="tools-h">
   <div class="wrap">
     <div class="section-head">
-      <h1 id="tools-h">Tools I use</h1>
-      <p class="t-lead measure">Tools I use but didn’t build: who made each one, and how I use it.</p>
+      <h1 id="tools-h">Tools</h1>
+      <p class="t-lead measure">The skills I’ve made, what each one does, and where to see how it works.</p>
     </div>
     <ul class="rows">
-      {%- for t in site.data.tools %}
+      {%- for t in site.data.skills %}
       <li>
         <span class="rows__name">{% include notranslate.html text=t.name %}</span>
-        <p>{% if t.use %}{{ t.use }}{% else %}How I use it: coming soon.{% endif %}</p>
-        <span class="rows__value">{% if t.maker_url %}<a class="link" href="{{ t.maker_url }}">{{ t.maker }}</a>{% elsif t.maker %}{{ t.maker }}{% else %}Maker: coming soon{% endif %}</span>
+        <p>{{ t.what }}</p>
+        <span class="rows__value"><a class="link" href="{{ '/projects/pre-sales-claude-toolkit/#' | append: t.anchor | relative_url }}">How it works</a></span>
       </li>
       {%- endfor %}
       <li><span class="rows__name">More tools</span><p>Coming soon.</p></li>

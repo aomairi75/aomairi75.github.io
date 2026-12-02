@@ -16,7 +16,7 @@ expect _site/index.html "Ahmed"
 H=_site/index.html
 expect $H 'data-type="service"'; expect $H 'name="site-kind" content="other"'
 expect $H 'class="skip-link"'; expect $H 'name="theme-color" content="#FFFFFF"'
-for p in projects writing topics tools about changelog; do expect $H "href=\"/$p/\""; done
+for p in projects writing topics tools about; do expect $H "href=\"/$p/\""; done
 expect $H 'id="contact"'; expect $H 'href="/feed.xml"'; expect $H 'Email me'
 expect $H 'Ahmed Al Omairi, Muscat. Hosted on GitHub Pages.'
 reject $H 'data-diagram'; expect $H 'data-enter'
@@ -35,22 +35,22 @@ expect _site/index.html 'First posts coming soon.'; expect _site/writing/index.h
 expect _site/feed.xml '<feed'; reject _site/feed.xml 'Sample post'
 [ ! -e _site/writing/sample-post ] || { echo 'FAIL: sample post published'; fail=1; }
 expect _site-unpub/writing/sample-post/index.html 'Sample post'
-expect _site-unpub/index.html 'href="/writing/sample-post/"'; expect _site-unpub/index.html 'Read all writing'
+expect _site-unpub/index.html 'href="/writing/sample-post/"'
 reject _site-unpub/index.html 'First posts coming soon.'
+expect $H 'id="topics-h"'; expect $H 'id="tools-h"'; expect $H 'href="/projects/pre-sales-claude-toolkit/#rfp-deep-dive"'
 
 # Task 5
 T=_site/topics/index.html
 for s in claude-skills ai-tools pre-sales solution-architecture learning-in-public; do expect $T "id=\"$s\""; done
 expect $T 'href="/projects/pre-sales-claude-toolkit/"'; reject _site/index.html 'href="/topics/#'
-expect _site-unpub/index.html 'href="/topics/#claude-skills"'; reject _site-unpub/index.html 'href="/topics/#pre-sales"'
 expect _site-unpub/index.html '<span class="pill">Learning in public</span>'
 
 # Task 6
 A=_site/about/index.html
 for t in 'Sultan Qaboos University' '<span translate="no">Mendix</span> Rapid Developer' 'Technical Sales Focal Point' '8 partners' 'data-moment'; do expect $A "$t"; done
 reject $A 'Eight partners'; reject $A "I'm"
-expect _site/tools/index.html 'didn’t build'; expect _site/tools/index.html 'LLM Council'
-expect _site/changelog/index.html '27 November 2026'; expect _site/404.html 'href="/"'
+expect _site/tools/index.html 'Presentation Speaker Guide'; expect _site/tools/index.html 'Proposal Verification Gate'
+[ ! -e _site/changelog ] || { echo 'FAIL: changelog still built'; fail=1; }; expect _site/404.html 'href="/"'
 [ ! -e index-v2.html ] || { echo "FAIL: index-v2.html still present"; fail=1; }
 
 # Batch 1
@@ -62,10 +62,9 @@ reject $H '/builds/'; reject $T '/builds/'; [ ! -e _site/builds ] || { echo "FAI
 reject $H 'href="/projects/markitdown-web-app/"'; reject $B 'href="/projects/markitdown-web-app/"'
 [ ! -e _site/projects/next-project ] || { echo "FAIL: Next project has a page"; fail=1; }
 reject _site/projects/markitdown-web-app/index.html 'Flask'
-expect _site/changelog/index.html 'New colours, a simpler home page, and Builds renamed Projects.'
 # old /builds/ links are sent to /projects/ by the 404 page; home shows Next project only while there are fewer than 3 featured
 expect _site/404.html 'location.pathname.replace("/builds/", "/projects/")'
-count $H 'Next project' 1
+reject $H 'Next project'
 # project cards carry no icon panel
 reject $H 'project__icons'; reject $B 'project__icons'
 # footer shows when the site was built, so an old browser copy is easy to spot

@@ -23,35 +23,46 @@ moment: word-highlight
       <p class="t-lead measure">Things I’ve built.</p>
     </div>
     <div class="grid">
-      {%- assign featured = site.projects | where: "featured", true | sort: "order" %}
-      {%- for b in featured limit: 3 %}{% include project-card.html project=b %}{% endfor %}
-      {%- if featured.size < 3 %}{% include project-card.html title="Next project" %}{% endif %}
+      {%- assign featured = site.projects | where: "featured", true | sort: "order" | first %}
+      {%- include project-card.html project=featured %}
     </div>
     <p class="home__more"><a class="link" href="{{ '/projects/' | relative_url }}">See all projects</a></p>
-    {%- if site.posts.size == 0 %}
-    <p class="home__more t-lead">First posts coming soon.</p>
-    {%- endif %}
   </div>
 </section>
 
-{%- if site.posts.size > 0 %}
-<section class="section" id="writing" aria-labelledby="writing-h">
+<section class="section" id="topics" aria-labelledby="topics-h">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="writing-h">Latest writing. <span class="muted">Notes and articles on technology and AI.</span></h2>
+      <h2 id="topics-h">Topics</h2>
+      <p class="t-lead measure">What I’m writing about.</p>
     </div>
     <div class="grid">
-      {%- for p in site.posts limit: 6 %}{% include post-card.html post=p %}{% endfor %}
+      {%- if site.posts.size > 0 %}{% include post-card.html post=site.posts.first %}
+      {%- else %}
+      <div class="card card--row m-nolift span-4"><h3 class="t-card">Latest topic</h3><p>First posts coming soon.</p></div>
+      {%- endif %}
     </div>
-    <p class="home__more"><a class="link" href="{{ '/writing/' | relative_url }}">Read all writing</a></p>
-    <p class="home__topics tag-row">
-      {%- for t in site.data.topics %}{% assign n = site.posts | where_exp: "p", "p.topics contains t.slug" | size %}{% if n > 0 %}
-      <a class="pill" href="{{ '/topics/#' | append: t.slug | relative_url }}">{{ t.name }} <span class="muted">{{ n }}</span></a>{% endif %}{% endfor %}
-    </p>
+    <p class="home__more"><a class="link" href="{{ '/topics/' | relative_url }}">See all topics</a></p>
   </div>
 </section>
-{%- endif %}
 
+<section class="section" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="tools-h">Tools</h2>
+      <p class="t-lead measure">Skills I’ve made, and how each one works.</p>
+    </div>
+    <div class="grid">
+      {%- assign tool = site.data.skills.first %}
+      <a class="card card--row span-4" href="{{ '/projects/pre-sales-claude-toolkit/#' | append: tool.anchor | relative_url }}">
+        <h3 class="t-card">{% include notranslate.html text=tool.name %}</h3>
+        <p>{{ tool.what }}</p>
+        <p class="tag-row"><span class="pill">Claude skill</span></p>
+      </a>
+    </div>
+    <p class="home__more"><a class="link" href="{{ '/tools/' | relative_url }}">See all tools</a></p>
+  </div>
+</section>
 
 <section class="section statement" id="why" data-moment="word-highlight" aria-label="Why it matters">
   <div class="wrap">

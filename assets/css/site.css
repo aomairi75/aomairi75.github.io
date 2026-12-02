@@ -27,7 +27,7 @@ a:not(.btn):not(.card):not(.nav__logo):hover { color: var(--accent); }
 
 /* Sections take the height of their content. The kit made each one a full screen, which left large
    empty gaps under short sections (the hero, Projects). Its top and bottom padding stays as the gap. */
-main > :is(section, .section), main > :is(.hero, .section--hero), footer.closing { height: auto; min-height: 0; }
+main > :is(section, .section), main > :is(section, .section):not(.hero, .section--hero), main > :is(.hero, .section--hero), footer.closing { height: auto; min-height: 0; }  /* the :not() copy out-ranks the tablet and phone rules in system.css */
 main > :is(section, .section) > :is(.wrap, .container), :is(.hero, .section--hero) > .wrap, footer.closing > .wrap { height: auto; }
 :root { --padt: 80px; --padb: 40px; }  /* the gap between sections: 120px instead of the kit's 192px */
 

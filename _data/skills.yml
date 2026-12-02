@@ -1,0 +1,17 @@
+# The skills I built. The first one is the one shown on the home page.
+# anchor: the section of the Pre-Sales Claude Toolkit guide that explains how it works.
+- name: RFP Deep Dive
+  what: Explains a new tender pack in one read, so the bid team understands what the client wants, what system they expect and what is unclear.
+  anchor: rfp-deep-dive
+- name: RFP Deep Dive, visual version
+  what: The same analysis, plus the solution's workflows drawn as diagrams inside the chat.
+  anchor: rfp-deep-dive-visual
+- name: Partner Fit Review
+  what: Compares a partner's material against the tender and explains what they really offer, where they fit and what is missing.
+  anchor: partner-fit-review
+- name: Proposal Verification Gate
+  what: An independent check before submission. It traces every claim and clause number to a source and returns PASS or FAIL.
+  anchor: verification-gate
+- name: Presentation Speaker Guide
+  what: Turns a tender presentation deck, the proposal and the RFP into a study guide a non-technical presenter can use.
+  anchor: speaker-guide
