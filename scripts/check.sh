@@ -18,7 +18,7 @@ expect $H 'data-type="service"'; expect $H 'name="site-kind" content="other"'
 expect $H 'class="skip-link"'; expect $H 'name="theme-color" content="#FFFFFF"'
 for p in projects writing topics tools about changelog; do expect $H "href=\"/$p/\""; done
 expect $H 'id="contact"'; expect $H 'href="/feed.xml"'; expect $H 'Email me'
-expect $H 'Built with <span translate="no">Claude</span>, hosted on GitHub Pages.'
+expect $H 'Ahmed Al Omairi, Muscat. Hosted on GitHub Pages.'
 reject $H 'data-diagram'; expect $H 'data-enter'
 expect _site/assets/css/site.css '--p-bg: #FFFFFF'
 
@@ -56,7 +56,7 @@ expect _site/changelog/index.html '27 November 2026'; expect _site/404.html 'hre
 # Batch 1
 reject $H 'id="hub"'; reject $H 'id="process"'; reject $H 'How a bid comes together'; reject $H 'Biggest bid'; reject $A 'Biggest bid'
 expect $H '<h1 id="hero-h">Ahmed Al Omairi</h1>'
-expect $H 'id="projects-h">Projects</h2>'; expect $H 'Things I’ve built with AI.'
+expect $H 'id="projects-h">Projects</h2>'; expect $H 'Things I’ve built.'
 reject $H '/builds/'; reject $T '/builds/'; [ ! -e _site/builds ] || { echo "FAIL: /builds/ still built"; fail=1; }
 # a Coming soon card is plain text, not a link; Next project has no page
 reject $H 'href="/projects/markitdown-web-app/"'; reject $B 'href="/projects/markitdown-web-app/"'
