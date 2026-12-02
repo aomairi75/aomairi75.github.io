@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {% seo %}
 {% feed_meta %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <meta name="theme-color" content="#FFFFFF">
 <script>/* the saved choice, else the device's; set before first paint so there is no flash */
 try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.documentElement.dataset.tone=t;if(t=='dark')document.querySelector('meta[name=theme-color]').content='#0B1C1F'}catch(e){}</script>
@@ -37,7 +40,7 @@ try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dar
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="{{ '/' | relative_url }}"><span class="mark mark--initial" aria-hidden="true">AO</span>Ahmed Al Omairi</a>
+    <a class="nav__logo" href="{{ '/' | relative_url }}"><span class="brand" aria-hidden="true"></span><span class="sr-only">Ahmed Al Omairi, home</span></a>
     <nav class="nav__links" aria-label="Main">
       {%- assign nav = "projects:Projects,writing:Writing,topics:Topics,tools:Tools,about:About" | split: "," %}
       {%- for item in nav %}{% assign parts = item | split: ":" %}{% assign href = '/' | append: parts[0] | append: '/' %}
@@ -72,7 +75,7 @@ try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dar
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo" href="{{ '/' | relative_url }}"><span class="mark mark--initial" aria-hidden="true">AO</span>Ahmed Al Omairi</a>
+          <a class="nav__logo" href="{{ '/' | relative_url }}"><span class="brand" aria-hidden="true"></span><span class="sr-only">Ahmed Al Omairi, home</span></a>
           <p class="footer__lede">Ahmed Al Omairi, Muscat. Built with <span translate="no">Claude</span>, hosted on GitHub Pages.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Work</h3><ul>

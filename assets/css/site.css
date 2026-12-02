@@ -55,3 +55,9 @@ html[data-theme="dark"] .theme-toggle__sun { display: block; }
 .theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
   transition: background-color .25s, color .25s, border-color .25s, fill .25s !important; }
 @media (prefers-reduced-motion: reduce) { .theme-fade, .theme-fade * { transition: none !important; } }
+
+/* The omairi logo (assets/brand). Drawn as a mask so it takes the text colour: dark teal on white, white in dark mode and in the footer. */
+.brand { display: block; height: 28px; aspect-ratio: 940 / 256; background: currentColor;
+  -webkit-mask: url("../brand/omairi-horizontal.svg") left center / contain no-repeat;
+  mask: url("../brand/omairi-horizontal.svg") left center / contain no-repeat; }
+@media (max-width: 639px) { .brand { height: 24px; } }
