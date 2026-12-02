@@ -17,10 +17,41 @@ a:not(.btn):not(.card):not(.nav__logo) { color: var(--action); }
 a:not(.btn):not(.card):not(.nav__logo):hover { color: var(--accent); }
 /* Tags: a #8BBB92 tint with dark text; a status tag is the accent on white. */
 .pill { background: var(--ground-bg); border-color: transparent; color: var(--p-ink); }
-.pill.pill--status { background: #FFFFFF; border-color: currentColor; color: var(--p-accent); }
+.pill.pill--status { background: var(--p-bg); border-color: currentColor; color: var(--p-accent); }
 
 /* Page CSS: only what sits inside a visual. */
 /* The client's monogram has two letters, so its tile widens to fit them. */
 .mark.mark--initial, .footer .nav__logo .mark.mark--initial { width: auto; min-width: 1em; padding-inline: .2em; }
 .tag-row { display: flex; gap: var(--s-2); margin-top: var(--s-4); }
 .home__more { margin-top: var(--s-7); }
+
+/* Sections take the height of their content. The kit made each one a full screen, which left large
+   empty gaps under short sections (the hero, Projects). Its top and bottom padding stays as the gap. */
+main > :is(section, .section), main > :is(.hero, .section--hero), footer.closing { height: auto; min-height: 0; }
+main > :is(section, .section) > :is(.wrap, .container), :is(.hero, .section--hero) > .wrap, footer.closing > .wrap { height: auto; }
+:root { --padt: 80px; --padb: 40px; }  /* the gap between sections: 120px instead of the kit's 192px */
+
+/* Dark mode (<html data-theme="dark">, set by the toggle in the nav, saved in localStorage).
+   Same teal family as the light palette: a deep teal page, #8BBB92 for links, buttons and accents.
+   Text pairs: #EAF2F0 on #0B1C1F about 15:1, #A9BFBC about 9:1, #8BBB92 about 9:1; #092328 on #8BBB92 about 7:1. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --p-bg: #0B1C1F; --p-surface: #132A2E; --p-ink: #EAF2F0; --p-muted: #A9BFBC;
+  --p-accent: #8BBB92; --p-accent-ink: #092328; --p-action: #8BBB92; --p-action-ink: #092328;
+  --ground-bg: #1D3539; --ground-surface: #254348; --ground-ink: #EAF2F0; --ground-muted: #A9BFBC; --ground-accent: #8BBB92;
+}
+html[data-theme="dark"] .guide__body pre { border: 1px solid #1d3539; }
+
+/* The toggle: a quiet round button beside Email me. It shows the mode you would switch to. */
+.theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+  transition: border-color .15s, color .15s; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle__sun, html[data-theme="dark"] .theme-toggle__moon { display: none; }
+html[data-theme="dark"] .theme-toggle__sun { display: block; }
+.nav:not(.is-open) .nav__actions > .theme-toggle { display: inline-grid; }  /* the phone bar hides every other action */
+@media (max-width: 639px) { .nav:not(.is-open) .nav__actions { gap: var(--s-2); } }
+.nav.is-open .nav__actions .theme-toggle { width: 100%; border-radius: var(--r-md); height: 48px; }
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+  transition: background-color .25s, color .25s, border-color .25s, fill .25s !important; }
+@media (prefers-reduced-motion: reduce) { .theme-fade, .theme-fade * { transition: none !important; } }
