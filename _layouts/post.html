@@ -1,15 +1,22 @@
 ---
 layout: default
 ---
-<section class="section" aria-labelledby="post-h">
+<article class="section post" aria-labelledby="post-h">
   <div class="wrap">
-    <div class="section-head">
-      <p class="t-label muted"><a class="link" href="{{ '/writing/' | relative_url }}">Writing</a> · {{ page.date | date: "%-d %B %Y" }}{% if page.kind %} · {{ page.kind }}{% endif %}</p>
+    <header class="section-head post__head">
+      <a class="post__back link" href="{{ '/writing/' | relative_url }}">Writing</a>
       <h1 id="post-h">{% include notranslate.html text=page.title %}</h1>
+      {%- if page.summary %}<p class="post__dek">{{ page.summary }}</p>{% endif %}
+      <p class="post__meta">
+        <span class="post__author">Ahmed Al Omairi</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+        <span>{{ page.content | number_of_words | divided_by: 220 | plus: 1 }} min read</span>
+        {%- if page.kind %}<span>{{ page.kind }}</span>{% endif %}
+      </p>
       {%- if page.topics %}
       <p class="tag-row">{% for slug in page.topics %}{% assign t = site.data.topics | where: "slug", slug | first %}<a class="pill" href="{{ '/topics/#' | append: slug | relative_url }}">{{ t.name | default: slug }}</a> {% endfor %}</p>
       {%- endif %}
-    </div>
-    <div class="prose measure">{{ content }}</div>
+    </header>
+    <div class="prose">{{ content }}</div>
   </div>
-</section>
+</article>
