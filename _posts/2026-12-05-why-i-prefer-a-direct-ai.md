@@ -16,6 +16,8 @@ That is one company judging one update, and it says nothing about how all users 
 
 I believe today's AI is not conscious, and I'm 100% sure of it. Published assessments are more hedged than that, and I'll get to them below. My reasoning is that these systems are built from instructions and neural networks, not from anything that can have a real inner life. So when an AI acts like a friend, or like a human, or like it has a personality, I find it pretentious. It is pretending, or mimicking human responses, without anything behind them.
 
+Part of where this view comes from is a long conversation I watched between Alex O'Connor and the neuroscientist Anil Seth, [Why AI Will Never Be Conscious](https://www.youtube.com/watch?v=lsi8T_WtLnE). It is worth the time if you want the argument from someone who studies consciousness for a living.
+
 I also find it less efficient and less effective. The studies below don't test speed, so that part is my view and not a finding.
 
 I'm not objecting to style as such. I don't mind an AI having a particular way of writing, speaking or giving feedback. Some people might need that, and some might simply like it. Personally, I don't see it as effective.
