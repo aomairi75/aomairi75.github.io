@@ -8,6 +8,7 @@ description: Add a new article to the site or update an existing one from a Mark
 Posts live in `_posts/YYYY-MM-DD-slug.md`. URL is `/writing/<title-slug>/`. Follow CLAUDE.md (branch, show changes, run `bash scripts/check.sh`, never commit to main).
 
 ## 1. Get the text as Markdown
+The article is the file Ahmed attaches in the chat (find its path in the message). If none is attached, ask for it.
 - `.md`: use as is.
 - `.docx`: `pandoc "<file>" -t gfm --wrap=none --extract-media=assets/posts/<slug> -o /tmp/article.md`
 - `.pdf`: `pdftotext -layout "<file>" /tmp/article.txt`, then rebuild headings, lists and paragraphs by hand. Say it came from a PDF so Ahmed checks the layout.
@@ -42,5 +43,5 @@ Ask once if unclear. Update needs a target: Ahmed gives a link or a title.
 ## 4. Finish
 1. `bash scripts/check.sh`. Fix failures.
 2. Show the changes. On approval: commit to a `claude/article-<slug>` branch and `git push -u origin <branch>`.
-3. Open a pull request into `main` with `gh pr create` (title: "Article: add/update <title>"). Then stop. Never merge, approve or enable auto-merge: Ahmed merges manually on GitHub.
+3. Open a pull request into `main` with `gh api repos/aomairi75/aomairi75.github.io/pulls -f title='Article: add/update <title>' -f head=<branch> -f base=main -f body='<text>' --jq .html_url` (`gh pr create` fails in cloud sessions). Then stop. Never merge, approve or enable auto-merge: Ahmed merges manually on GitHub.
 4. Give Ahmed the PR link.
