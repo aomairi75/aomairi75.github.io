@@ -83,7 +83,3 @@ My view comes with a condition. If AI someday had real consciousness, with real 
 An AI that is direct, efficient and effective, and that doesn't pretend to be a friend or a human. Anthropic's constitution points partly the same way: don't deny being an AI, and avoid sycophancy. Seth goes further and calls conscious-seeming AI a bad idea.
 
 On the evidence so far, the stronger case for my preference is calibration: knowing how far to trust an answer. Warmth tuning cost accuracy in one study, and people trusted sycophantic answers more in another. A third paper cautions that warmth effects depend on the task and the model. These studies also tested warmth built in through training, while asking an assistant for plain answers is a setting the user chooses, and none of them tested that, or whether a plainer AI is easier to judge. Until one does, I'll keep asking for the plain version: answer the question, tell me when I'm wrong, and don't pretend to be my friend.
-
----
-
-*How I wrote this: I used Claude to help find sources, check quotes and edit the text. The views, and the decision to publish, are mine.*
