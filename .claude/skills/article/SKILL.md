@@ -41,5 +41,6 @@ Ask once if unclear. Update needs a target: Ahmed gives a link or a title.
 
 ## 4. Finish
 1. `bash scripts/check.sh`. Fix failures.
-2. Show the changes. On approval: `git add -A && git commit` with a clear message, then `git push -u origin <branch>`.
-3. Tell Ahmed the exact next step: open the PR on GitHub and merge it. Do not merge for him.
+2. Show the changes. On approval: commit to a `claude/article-<slug>` branch and `git push -u origin <branch>`.
+3. Open a pull request into `main` with `gh pr create` (title: "Article: add/update <title>"). Then stop. Never merge, approve or enable auto-merge: Ahmed merges manually on GitHub.
+4. Give Ahmed the PR link.
